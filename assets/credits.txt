@@ -1,0 +1,1 @@
+For image credits, open ../index.html and select 使用说明. Font license notices are included in the same HTML file.
