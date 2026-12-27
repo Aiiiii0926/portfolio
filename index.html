@@ -1,0 +1,2121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#513327">
+<link rel="icon" href="./assets/lily.webp" type="image/webp">
+<title>李瑷彤 · Portfolio</title>
+<style>
+@font-face{font-family:Journal;src:url("./assets/journal.woff2") format("woff2");font-display:block}
+@font-face{font-family:Pinyon;src:url("./assets/pinyon.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Hand;src:url("./assets/hand.woff2") format("woff2");font-display:swap}
+:root{
+ --bodyface:Journal,Hand,"Hannotate SC","Xingkai SC",cursive;
+ --writing:var(--bodyface);
+ --sans:var(--bodyface);
+ 
+ --hand:Hand,Journal,cursive;
+ --script:Pinyon,Hand,Journal,cursive;
+ --linen:url("./assets/linen.webp");--paper:url("./assets/paper.webp");--shade:url("./assets/shade.webp");--ring:url("./assets/ring.webp");--ink:#454d32;--dusk:#626c43;--dust:#a65761;--pink:#eed2d4;--olive:#636c3f;--cream:#fffdf5;--top:max(22px,env(safe-area-inset-top));--edge:max(32px,env(safe-area-inset-left));--bottom:max(21px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:14px var(--sans);background:#ede9dd;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+svg,img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+button{border:none;background:none;cursor:pointer;padding:0;color:inherit;font:inherit;touch-action:manipulation;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.04em}
+button svg{width:18px;height:18px;flex-shrink:0}
+button:disabled{opacity:.32;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #87965d;outline-offset:3px}
+#scene{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 31%,#fdfaf2,#f4f0e5 57%,#e0dbca)}
+#scene:before,#props:after,.grain:after,.paper:after,.tab:after,.skin:after,.scrap:after{content:'';position:absolute;inset:0;pointer-events:none}
+#scene:before{background:var(--linen) repeat center/310px;mix-blend-mode:soft-light;opacity:.27}
+#props{position:absolute;inset:0;pointer-events:none;transition:opacity .6s,transform .93s cubic-bezier(.15,.64,.19,1);z-index:0}
+#props:after{background:var(--shade) no-repeat center/100% 100%;mix-blend-mode:multiply;opacity:.18;z-index:8}
+#scene{background-image:var(--shade),radial-gradient(ellipse at 42% 31%,#fdfaf2,#f4f0e5 57%,#e0dbca);background-size:100% 100%;background-blend-mode:multiply,normal}
+#scene:before{background:var(--linen) repeat center/310px;mix-blend-mode:soft-light;opacity:.32}
+#scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--linen) repeat center/310px;mix-blend-mode:multiply;opacity:.069;z-index:-1}
+#props .object{position:absolute}
+.open #props{transform:scale(1.23);opacity:.72}
+.tea{width:min(28vw,43vh);right:-5%;top:-10%;filter:drop-shadow(3px 6px 5px #5e4d3725) drop-shadow(12px 19px 14px #4f392d47)}
+.tea img{transform:rotate(21deg)}
+.loose{width:min(28vw,48vh);left:-9%;bottom:-10%;transform:rotate(-26deg);filter:drop-shadow(5px 13px 10px #51271950)}
+.loose .greenery{position:absolute;z-index:-1;width:123%;height:69%;transform:rotate(77deg);top:1%;left:-24%}
+.loose .greenery.b{transform:scale(-1,1) rotate(-17deg);top:33%;left:5%}
+.fall{filter:drop-shadow(4px 9px 5px #4d362438);width:min(8vw,11vh)}
+.fall.a{right:12.4%;bottom:16%;transform:rotate(-125deg)}
+.fall.b{left:18%;top:24%;transform:rotate(187deg) scale(.8)}
+.fall.c{right:20%;bottom:9%;transform:rotate(-168deg) scale(.49)}
+.memory{width:min(18.5vw,29vh);aspect-ratio:.86;background:#fdfbf4;top:24%;left:-2.7%;transform:rotate(-15deg);box-shadow:0 2px 3px #4f392b35,4px 10px 15px #6747292b;padding:1.04% 1.04% 3.2%;color:#526042}
+.memory img{object-fit:cover}
+.memory p{position:absolute;bottom:2.5%;left:0;right:0;font:clamp(12px,1.37vw,27px)/1.4 var(--hand);text-align:center;margin:0}
+.memory .mask{position:absolute;top:-5%;left:30%;height:13%;width:48%;transform:rotate(5deg);background:#d8d1b3c9}
+.memclip{width:min(2.2vw,3.8vh);aspect-ratio:42/112;top:58%;left:20.3%;transform:rotate(29deg);filter:drop-shadow(1px 3px 1.4px #4f3d2880)}
+.pen{height:min(45vh,32vw);width:min(2.3vw,3.38vh);right:18.5%;top:43%;transform:rotate(27deg);filter:drop-shadow(4px 7px 3px #482f225e) drop-shadow(10px 16px 8px #61462929)}
+.pen i{position:absolute;display:block;width:100%;background:linear-gradient(to right,#af767a,#dcaeb1 7%,#f8cbcd 19%,#ffe4e4 31%,#fddcdb 47%,#ecbfc0 68%,#d19f9f 90%,#ab7e7c);border-radius:8% 8% 17% 17% / 2% 2% 7% 7%;box-shadow:inset 0 0 2px #6b423f8a}
+.pen .metal{background:linear-gradient(90deg,#786044,#e1c59c 8%,#fff7dd 18%,#dec595 29%,#8c7155 43%,#4b3822 50%,#f8dda4 63%,#fff7db 71%,#a07e49 89%,#786446);box-shadow:inset 0 -1px 1px #29160260}
+.pen .body{height:88%;top:4%}
+.pen .cap{height:43%;top:2%;left:-7%;width:114%;border-radius:19% 19% 6% 6%/4% 4% 1% 1%;box-shadow:inset 0 2px 1px #fff9}
+.pen .capend{height:2.8%;top:.7%;width:96%;left:2%;border-radius:33% 33% 0 0}
+.pen .tip{top:91%;height:9%;clip-path:polygon(5% 0,95% 0,56% 90%,53% 100%,45% 100%,42% 90%)}
+.pen .stripe{top:44%;height:2%;width:111%;left:-5%}
+.pen .shine{top:6%;height:30%;left:44%;width:27%;border-radius:15% 15% 50% 50% / 8% 8% 9% 9%;box-shadow:2px 3px 3px #754b32a6}
+#desk{position:absolute;inset:0;pointer-events:none}
+#book{position:absolute;transform-origin:0 0;left:50%;top:50%;width:560px;height:730px;pointer-events:none;--p:3190px;visibility:hidden}
+#book.ready{visibility:visible}
+#book>*{position:absolute}
+#book.inflight{will-change:transform}
+#bed{inset:0;z-index:0}
+#bed .skin,.leftskin{position:absolute;inset:-6px -11px -12px -9px;background:linear-gradient(90deg,#899273,#b2b994 9%,#a4ad84);box-shadow:inset 0 0 3px #f7f5e1,1px 4px 0 #737858,1px 6px 2px #5e513c61,5px 13px 15px #533c1d47,13px 29px 35px #58381838,20px 46px 70px #44381b25;border-radius:12px 21px 21px 12px}
+#bed .skin:after,.tab:after,.grain:after,.scrap:after{background:var(--paper) repeat center / 380px;mix-blend-mode:soft-light;opacity:.42;border-radius:inherit}
+#bed .edges,.leftskin:before{content:'';position:absolute;inset:1px -6px -7px -1px;border-radius:6px 14px 14px 6px;background:repeating-linear-gradient(90deg,#c1bba4 0,#e9e3ce 1px,#fffbed 3px);box-shadow:0 2px 1px #8c8268,1px 4px 5px #55472780}
+#bed .edges:after{content:'';position:absolute;inset:auto 10px 0 0;height:7px;background:repeating-linear-gradient(#d3c9b0 0,#fff9e9 1px,#f6efd8 2px)}
+.leftskin{left:-570px;right:0;top:-6px;bottom:-12px;border-radius:21px 10px 10px 21px;transform-origin:right center;box-shadow:0 4px #737858,0 6px 2px #5e513c61,-5px 15px 19px #533c1d33,13px 30px 35px #58381830,20px 40px 70px #44381b25}
+.leftskin:before{inset:6px 0 5px 4px;border-radius:14px 0 0 14px;box-shadow:0 2px 1px #8c8268,-1px 3px 3px #55472766}
+#stack{inset:0;z-index:2;perspective-origin:0% 50%}
+#book.inflight #stack{perspective:var(--p)}
+#book.busy #stack{pointer-events:none}
+.paper,.sheet{position:absolute;inset:0;transform-origin:0 50%;background:#fbf8ed;border-radius:3px 12px 12px 3px;box-shadow:0 1px 3px #46311c40;pointer-events:auto}
+.paper{overflow:hidden;-webkit-touch-callout:none;isolation:isolate;touch-action:pinch-zoom;color:#454a35;font-family:var(--bodyface);-webkit-text-size-adjust:none;text-size-adjust:none}
+.paper:after{background-image:var(--paper);background-size:410px;mix-blend-mode:multiply;opacity:.085;z-index:10001}
+.paper:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#45352528,transparent 11%,transparent 96%,#ccc6b815);z-index:10000;pointer-events:none}
+.paper.west{left:-560px;right:560px;border-radius:12px 2px 2px 12px}
+.paper.west:before{transform:scaleX(-1)}
+.paper.cover{background:#fffcf2;cursor:pointer}
+.cover:before{background:linear-gradient(90deg,#85786545,transparent 2.2%,#fff6 4%,#46392813 8%,transparent 11%,transparent 95%,#f2e7d953)}
+.paper.cover:after{opacity:.105}
+.paper .cotton,.paper .fold{position:absolute;inset:0;pointer-events:none;z-index:10002}
+.cotton{background:var(--paper) repeat 0 0/400px;mix-blend-mode:overlay;opacity:.4}
+.paper .fold{background:linear-gradient(90deg,#392d19b0,#87725a57 42%,#fff5dc44 96%,#81745766);opacity:0}
+.sheet{z-index:50;transform-style:preserve-3d;will-change:transform;background:none;box-shadow:none}
+.sheet .paper{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.2px)}
+.sheet .paper.west{transform:rotateY(180deg) translateZ(.2px);left:0;right:0;transform-origin:center}
+.sheet .paper.west:before{transform:scaleX(-1)}
+#book.busy .paper,#book.busy .tab{pointer-events:none}
+#book .busyguard{display:none;pointer-events:auto;inset:-20px -80px -20px -580px;z-index:99;touch-action:none}
+#book.busy .busyguard{display:block}
+#rings{left:-49px;top:0;width:88px;height:100%;z-index:10;pointer-events:none}
+#rings i{position:absolute;left:0;width:88px;height:34px;background:var(--ring) center/100% 100%;transform:translateY(-50%)}
+#rings.closed{left:-40px;transform:scaleX(.88)}
+#rings:not(.closed){left:-44px}
+#tabs{left:100%;top:0;height:100%;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tab{position:relative;margin-left:-7px;pointer-events:auto;width:61px;height:104px;flex-shrink:0;align-items:center;justify-content:center;background:linear-gradient(90deg,#46342430,transparent 39%),var(--t);color:#38442c;font:600 19px/1.12 var(--bodyface);letter-spacing:.15em;box-shadow:0 2px 3px #3a281b35,2px 4px 6px #5144311e,inset -1px 1px 1px #fffff67a;border-radius:0 12px 12px 0;transition:transform .21s,box-shadow .24s;isolation:isolate}
+.tab[aria-current]{transform:translateX(4px);box-shadow:inset -4px 0 #69734d,1px 3px 4px #5745303b}
+.tab span{writing-mode:vertical-rl;transform:translateX(5px);letter-spacing:.22em}
+.tab:nth-child(odd){--t:#c4cda5}
+.tab:nth-child(even){--t:#edc7cc;color:#684438}
+.tab:nth-child(3){--t:#d7deba}
+.tab:nth-child(5){--t:#b1bf94}
+@media (hover:hover){
+.tab:hover{transform:translateX(7px)}
+button:not(:disabled):hover{color:#7b4c4a}
+.pill:hover,.navbutton:hover{background:#fffdf6e3;box-shadow:0 4px 13px #48371817}
+.solid:not(:disabled):hover{color:white;background:#465030}
+}
+.block,.scrap{position:absolute;overflow:visible}
+.block{display:flex;align-items:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;pointer-events:none;font-weight:400;z-index:300}
+.block>span{display:block;width:100%;max-height:100%}
+.script{font-family:var(--script);line-height:1}
+.hand{font-family:var(--hand);line-height:1.15}
+.micro,.tiny,.small{font-family:var(--sans);letter-spacing:.17em;line-height:1.5}
+.tiny{letter-spacing:.08em}
+.small{letter-spacing:.025em;line-height:1.75}
+.copy{font-family:var(--bodyface);letter-spacing:.03em;line-height:1.78}
+.middle{text-align:center}
+.end{text-align:right}
+.heavy{font-weight:600}
+.olive{color:#546035}
+.pink{color:#ab586a}
+.white{color:#fffef9}
+.muted{color:#6c7053}
+.ruled{border-bottom:1px solid #7d765660}
+.scrap{transform:rotate(var(--r,0deg));color:#616e40;cursor:grab;touch-action:none;transform-origin:center;pointer-events:auto}
+.scrap img{object-fit:cover}
+.scrap:after{display:none}
+.scrap.cut img{object-fit:fill}
+.scrap.cut,.scrap.paperclip{filter:drop-shadow(2px 4px 2px #45301f28)}
+.scrap.flat{filter:none;box-shadow:none}
+.scrap.card,.scrap.frame,.scrap.photo,.scrap.post{background:#fffdf6;box-shadow:0px 1px 3px #493b2d42,2px 6px 6px #5e4b3336}
+.scrap.frame{padding:9px 9px 36px}
+.scrap.post{padding:7px;background:#fffdf3;outline:6px dotted #fffdf3;outline-offset:-3px}
+.scrap.card{padding:8px}
+.scrap.frame:after,.scrap.card:after,.scrap.post:after,.scrap.swatch:after,.scrap.tape:after,.scrap.note:after{display:block}
+.scrap.tape,.mask{background:#d9d5b9c9;clip-path:polygon(0 0,100% 0,98% 13%,100% 26%,99% 45%,100% 54%,98% 67%,100% 82%,99% 97%,1% 100%,2% 86%,0 75%,1% 59%,0 45%,1% 27%)}
+.scrap.washi{background:repeating-linear-gradient(90deg,#9faa7e80 0 8px,#fffcf161 8px 16px),repeating-linear-gradient(#9faa7ea8 0 8px,#eeecdbdb 8px 16px)}
+.scrap.rouge{background:#e8b3bcc9}
+.scrap.dots{background:radial-gradient(circle,#f9f1d7 1.9px,transparent 2.3px) 2px 3px/13px 13px,#c3c4a1ed}
+.scrap.note{box-shadow:1px 4px 6px #69402625;background-color:#f8e9da}
+.scrap.grid{background-color:#f7f3e7;background-image:linear-gradient(#9ba2813b 1px,transparent 1px),linear-gradient(90deg,#9ba28140 1px,transparent 1px);background-size:18px 18px}
+.scrap.swatch{background:#a7b48e;box-shadow:0 2px 4px #4b3b2521}
+.scrap.circle{border-radius:50%}
+.scrap.ink{color:#5d6940}
+.scrap.blush{color:#c67883}
+.scrap.chalk{color:#fffee9}
+.scrap.seal{color:#665b43;opacity:.7;mix-blend-mode:multiply}
+.scrap.photo{background:#eeeadc}
+.scrap.dragging{will-change:transform;cursor:grabbing!important;opacity:.98}
+.scrap.full{cursor:default}
+.paper.cover .scrap{cursor:pointer;pointer-events:none}
+#ui{position:fixed;inset:0;z-index:4;pointer-events:none}
+#ui button,#ui .nav{pointer-events:auto}
+.head{position:absolute;left:var(--edge);top:var(--top);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.brand{font:23px/1.1 var(--bodyface);max-width:60vw;overflow:hidden;letter-spacing:-.02em;color:#47502e;gap:8px}
+.brand svg{width:36px;height:36px}
+.pill,.nav,.navbutton{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #726e5236;border-radius:30px;background:#fffdf3bd;box-shadow:0 2px 5px #50412d08;font:13px var(--sans);color:#424b2e;transition:background .22s}
+.pill{height:40px;padding:0 16px}
+.pill svg{width:16px;height:16px}
+.solid{background:#606b43;color:white}
+#help{position:absolute;left:var(--edge);bottom:var(--bottom);height:40px;font-size:13px;letter-spacing:.12em;color:#484c37}
+#help svg{width:19px;height:19px}
+#help{background:#fffcf0ab;border:1px solid #625d4324;padding:0 12px;border-radius:22px;letter-spacing:.03em}
+#help:hover{background:#fffaf0f0}
+#start{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 2.3vh);height:48px;display:flex;align-items:center;gap:11px;font:600 17px var(--bodyface);letter-spacing:.14em;padding:0 14px}
+#start svg:first-child{width:22px;height:22px}
+#start svg:last-child{width:55px;height:42px;transform:translateY(-10px);transition:transform .3s}
+#start:hover svg:last-child{transform:translate(6px,-16px)}
+#nav{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);height:44px;min-width:212px;font-size:13px;gap:0;white-space:nowrap}
+#nav button{width:48px;height:42px}
+#nav button svg{width:20px;height:20px}
+#nav label{min-width:118px;text-align:center;letter-spacing:.09em}
+#nav em{font:16px var(--bodyface);font-style:normal;margin-left:10px;letter-spacing:1px}
+#nav button:first-child{border-right:1px solid #59613524}
+#nav button:last-child{border-left:1px solid #59613524}
+#shut{position:absolute;right:var(--edge);bottom:var(--bottom);height:42px}
+#ui.frozen button{pointer-events:none}
+.navbutton{position:absolute;width:44px;height:44px;top:50%;margin-top:-22px}
+dialog{background:#fffdf5;color:#42462e;border:1px solid #7467442e;box-shadow:0 15px 70px #322c1e30;border-radius:20px;max-width:min(440px,93vw);max-height:85dvh;width:100%;padding:24px;overscroll-behavior:contain}
+dialog::backdrop{background:#302d2147}
+dialog h2{margin:0 0 15px;font:600 24px var(--bodyface)}
+dialog p{font-size:14px;line-height:1.8;margin:7px 0 13px}
+dialog .x{height:38px;width:38px;position:absolute;right:13px;top:13px}
+dialog footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
+#tips b{display:block;font:600 16px var(--bodyface);margin-bottom:5px}
+details{border-top:1px solid #69604542;padding-top:12px;margin:12px 0 0;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+summary{cursor:pointer}
+a{color:inherit}
+@media(max-width:940px){
+:root{--edge:17px;--top:max(env(safe-area-inset-top),15px);--bottom:max(env(safe-area-inset-bottom),16px)}
+.brand{font-size:20px;gap:5px}
+.brand svg{width:29px;height:29px}
+#start{bottom:calc(var(--bottom) + 2vh)}
+#help span{display:none}
+#help{min-width:38px;padding:0;height:38px}
+#props .loose{left:-12%;bottom:-1%}
+}
+@media(max-width:700px){
+#props .loose{width:44vw;bottom:-4%;left:-16%}
+#props .tea{width:47vw;right:-16%;top:-5%}
+#props .pen{right:0;top:64%;height:31vh;width:2.3vh}
+#props .memory,#props .memclip{display:none}
+#props .fall.b{left:14%;top:12%;width:14vw}
+.open #props .fall.b{opacity:0}
+.copy{line-height:1.55}
+.tab{font-size:22px}
+.tab:before{content:"";position:absolute;inset:-4px -11px -4px 4px}
+.navbutton{display:none}
+#ui .pill{height:38px;padding:0 12px}
+#nav{min-width:190px;height:42px}
+#nav label{min-width:90px;font-size:12px}
+#nav em{font-size:14px;margin-left:5px}
+#shut span{display:none}
+#shut{width:40px!important;padding:0}
+#shut svg{width:19px;height:19px}
+#start{font-size:16px;bottom:calc(var(--bottom) + 2.1vh)}
+}
+@media(max-width:390px){
+:root{--edge:10px}
+}
+@media(max-height:550px) and (orientation:landscape){
+:root{--top:8px;--edge:10px;--bottom:6px}
+#start{bottom:0;font-size:14px;height:36px}
+#start svg:last-child{width:35px}
+#nav{height:33px}
+#nav button{height:32px}
+#ui .pill{height:34px}
+.brand{font-size:18px}
+#props .tea{top:-12%}
+#props .memory{top:21%}
+#props .loose{bottom:-20%}
+#shut{height:34px}
+#help{height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;animation:none!important}
+}
+.scrap .block{z-index:5}
+.scrap .block>span{pointer-events:none}
+#ui.frozen #start,#ui.frozen #nav{opacity:0}
+#ui.frozen button{pointer-events:none}
+#nav .read{width:auto;padding:0 12px;gap:7px;border-radius:20px}
+#nav .read svg{width:16px;height:16px}
+#nav .read em{margin:0}
+#brandName{overflow:hidden;text-overflow:ellipsis}
+#readContent{user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere}
+#readContent h3{margin:18px 0 6px;font:600 19px var(--bodyface)}
+#readContent p{font-size:16px;line-height:1.75;color:#444830}
+#readContent .light{color:#767a56;font-size:14px}
+#nav .read span{max-width:65px;text-overflow:ellipsis;overflow:hidden}
+.scrap.dragging{font-family:var(--bodyface);pointer-events:none}
+.scrap.dragging.ink{color:#5d6940}
+.scrap.dragging.blush{color:#c67883}
+#props .object{will-change:auto}
+#book:not(.busy) .paper{contain:layout paint style}
+#book.inflight:where(:not(.coverFlip)) .scrap.cut,#book.inflight:where(:not(.coverFlip)) .scrap.paperclip{filter:none}
+#book.inflight:where(:not(.coverFlip)) .paper .cotton{opacity:.17}
+@media (max-width:700px){
+.paper .block.copy{font-weight:500;line-height:1.53}
+#nav button.read{min-width:86px;padding:0 8px;gap:6px}
+#nav .read span{font-size:12px}
+#nav .read svg{width:15px;height:15px}
+#nav .read em{font-size:14px}
+#nav .read span{max-width:53px}
+#nav button{width:44px}
+}
+@media (max-width:355px){
+#nav .read svg{display:none}
+#nav button{width:39px}
+#nav{min-width:161px}
+}
+@media(max-height:550px) and (orientation:landscape){
+#brandName{font-size:16px;max-width:20vw}
+}
+dialog .x{min-width:42px;min-height:42px}
+dialog #readContent{touch-action:pan-y pinch-zoom}
+#nav .read{border:0!important}
+#readContent{margin-bottom:20px}
+#nav button:hover:enabled{color:#8e4a51}
+@media(max-height:550px) and (orientation:landscape){
+.tab{font-size:23px}
+#tabs{gap:9px}
+.tab:before{content:'';position:absolute;inset:-4px -32px -4px 4px}
+}
+@media (max-width:350px){
+.brand{font-size:17px}
+dialog{padding:18px}
+}
+#book .paper,#book .scrap,#book .scrap *{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none
+}
+body #book .scrap.fixed{pointer-events:none;cursor:inherit}
+#book .scrap{touch-action:none}
+#book>.scrap.dragging{
+  z-index:40!important;will-change:transform;pointer-events:none!important;
+  transition:none!important;opacity:1;backface-visibility:hidden
+}
+#book>.scrap.dragging *{pointer-events:none!important}
+body.moving-scrap,body.moving-scrap *{cursor:grabbing!important}
+body.moving-scrap #ui,body.moving-scrap #ui *,body.moving-scrap .tab{pointer-events:none!important}
+:root{--ink:#414c35;--gold:#f9ddb4;--tone:#fff9e8}
+body{background:#eae4d6}
+#scene{background:#815635;overflow:clip;overflow-anchor:none}
+#scene:before{background:
+ radial-gradient(ellipse at 39% 32%,#fff0d319 0%,transparent 46%,#220e0848 99%),
+ linear-gradient(112deg,#21110521,transparent 21%,#fff8d00c 23%,transparent 36%,#17090521 68%,transparent 85%),
+ var(--wood) center/cover;opacity:1;mix-blend-mode:normal;filter:saturate(1.18) brightness(.93)}
+#scene:after{background:var(--shade) no-repeat center/100% 100%;opacity:.21}
+#props:after{opacity:.08}
+#props .tea{top:-9%;right:-4.5%;width:min(25vw,39vh);filter:drop-shadow(5px 8px 5px #210e0a66) drop-shadow(15px 24px 14px #260e0a66)}
+#props .memory{width:min(17.5vw,26.5vh);aspect-ratio:.733;top:20%;left:-2%;padding:0;transform:rotate(-13deg);box-shadow:0 2px 4px #1c0c0991,6px 12px 19px #29170971;border-radius:3px}
+#props .memory img{width:89%;height:78%;position:absolute;top:4.2%;left:5.5%;object-position:40% 60%}
+#props .memory p{bottom:4.7%;font:clamp(14px,1.75vw,30px)/1 var(--script);color:#7f4645}
+#props .memory .mask{background:none;clip-path:none;left:30%;top:-7%;width:53%;height:18%;transform:rotate(7deg)}
+#props .memory .mask img{width:100%;height:100%;left:0;top:0;object-fit:contain;opacity:.95}
+#props .memclip{left:18%;top:55%}
+#props .loose{width:min(30vw,47vh);bottom:-9%;left:-9%;filter:drop-shadow(6px 14px 9px #1f090594)}
+#props .fall.a{bottom:14%;right:8%}
+#props .fall.b{left:20%;top:15%}
+#props .fall.c{bottom:7%;right:24%}
+#props .pen{right:17%;top:44%;transform:rotate(21deg);filter:drop-shadow(4px 7px 3px #1d0b057c) drop-shadow(10px 17px 8px #29140865)}
+#props .deskblossom{width:min(12.5vw,19vh);bottom:3.6%;left:11%;transform:rotate(15deg);filter:drop-shadow(3px 6px 5px #35180e54)}
+#props .bowdesk{width:min(10vw,17vh);top:58%;left:4.4%;transform:rotate(-14deg);filter:drop-shadow(3px 6px 3px #270d066e)}
+#scene:not(.open) #bed,#scene:not(.open) #rings,#scene:not(.open) #tabs{visibility:hidden;opacity:0}
+#bed .skin,.leftskin{background:linear-gradient(95deg,#402323,#65382d 70%,#4f2924);box-shadow:inset 0 0 3px #b68868,1px 5px #361d17,3px 9px 4px #2410098a,9px 18px 22px #1f0b0785,14px 28px 45px #1d0c084b}
+#book:not(.busy) .paper.cover,.paper.cover{contain:none;overflow:visible;background:none;box-shadow:none;isolation:isolate}
+.paper.cover:before,.paper.cover:after,.cover .cotton{display:none}
+.coverdecor,.coverdecor>*{position:absolute;pointer-events:none}
+.coverdecor{inset:0;z-index:-1}
+.coverdecor .lace{left:-16px;top:-43px;width:492px;height:837px;transform:rotate(1.7deg);filter:drop-shadow(3px 6px 4px #170c0970)}
+.coverdecor .coverpage{inset:6px 38px -5px 52px;background:repeating-linear-gradient(90deg,#e9ddc4,#997e60 1px,#fdedd6 2px,#cab9a4 4px);border-radius:21px;box-shadow:1px 1px 1px #37190e,3px 2px 0 #432321,5px 7px 3px #2b120c,4px 13px 8px #200a0999,14px 28px 37px #1f0e0a9e}
+.coverdecor .hide{inset:0 46px;background:#492620 var(--leather) center/100% 100%;border-radius:22px 13px 15px 24px;box-shadow:inset 1px 2px 2px #ffcba049,inset -1px -2px 2px #170806c7,inset 8px 0 6px #1406094f,inset 0 0 3px #1305049c,2px 4px 1px #24110efa,6px 4px 6px #120607ba,1px 12px 9px #24101140}
+.coverdecor .hide:before,.coverdecor .hide:after{content:'';position:absolute;inset:9px;border-radius:16px 8px 7px 15px;border:1px dashed #cd977952;filter:drop-shadow(1px 1px #0007)}
+.coverdecor .hide:after{inset:5px;border:1px solid #1f0d0d77}
+.scrap.filmstrip{box-shadow:-1px -1px 1px #ae8a617d,1px 0 0 #190c08,3px 6px 6px #140606cc;filter:sepia(.14) contrast(1.03)}
+.scrap.filmstrip img{object-fit:fill}
+.scrap.corsage{filter:drop-shadow(2px 4px 2px #0f060789) drop-shadow(6px 11px 6px #15080494)}
+.cover .fold{left:46px;right:46px;border-radius:21px}
+.gold{color:#efd19a;text-shadow:-1px -1px 1px #130505,0 1px 1px #fddda465}
+.cnstamp{font-family:var(--bodyface);letter-spacing:.16em}
+#start,.brand,.brand:not(:disabled):hover,#start:not(:disabled):hover{color:#fff5df;text-shadow:0 1px 4px #2d140e,1px 1px 8px #180b09}
+.brand svg,#start svg{filter:drop-shadow(1px 2px 1px #30120e)}
+.brand{font-size:25px}
+#start{font-size:18px}
+#help,.pill,.nav{background:#fffbeeef;border-color:#fffbefd9;box-shadow:1px 3px 8px #20100c50}
+.solid{background:#596743}
+#help{background:#fffbeeef}
+#start:focus-visible,.brand:focus-visible{outline-color:#fffbee}
+#desk .paper:focus-visible{outline-offset:6px}
+#start{bottom:max(var(--bottom),1.2vh)}
+#ui button{touch-action:manipulation}
+.paper:not(.cover){background-color:#fbf7eb;background-image:linear-gradient(#fff9edb0,#fff9eda6),var(--rag);background-position:center;background-size:cover}
+.paper[data-page="1"],.paper[data-page="4"],.paper[data-page="5"]{background-image:radial-gradient(circle,#cb797e2f 2.9px,transparent 3.45px),linear-gradient(#fff9f1bb,#fffaf2bc),var(--rag);background-position:3px 5px,center,center;background-size:35px 34px,cover,cover}
+.paper[data-page="3"],.paper[data-page="6"]{background-image:linear-gradient(#8993671a 1px,transparent 1px),linear-gradient(90deg,#8993671a 1px,transparent 1px),linear-gradient(#fff9efca,#fff9efca),var(--rag);background-size:23px 23px,23px 23px,cover,cover}
+.paper[data-page="2"]{background-image:radial-gradient(circle,#99a17538 2.7px,transparent 3px),linear-gradient(#fffaf1ba,#fffaf1ba),var(--rag);background-position:7px 10px,center,center;background-size:34px 34px,cover,cover}
+.fern{color:#785245}
+.block.titletext{letter-spacing:.045em}
+.block.copy.compact{line-height:1.4;letter-spacing:.016em}
+.block.copy{line-height:1.54}
+.block.nums{font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.scrap.artpiece{filter:drop-shadow(1px 2px 1px #482b2130) drop-shadow(2px 5px 3px #482b211c)}
+.scrap.artpiece img,.scrap.washipaper img{object-fit:contain}
+.scrap.washipaper{filter:drop-shadow(0px 1px 1px #713c2128);opacity:.97}
+.scrap.note.dotted-mint{background:radial-gradient(circle,#fff8ee 3.35px,transparent 3.9px) 0 0/28px 28px}
+.scrap.note.dotted-pink{background:radial-gradient(circle,#fffaef 2.7px,transparent 3.3px) 0 0/23px 23px}
+.scrap.namecard{outline:1.5px solid #b89972;outline-offset:-7px}
+.scrap.paperdot{box-shadow:1px 2px 3px #3d281d1a}
+.scrap.band{background:linear-gradient(15deg,#f4dada,#efd4cd);opacity:.81}
+.scrap.portrait img{object-position:center 30%}
+#readContent a{color:#784550}
+#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:9999;isolation:isolate;touch-action:none;background-color:#efe9da;background-image:var(--shade),radial-gradient(ellipse at 46% 36%,#fffdf6cc,#f7f1e7aa 49%,#dbd1bc97),var(--stock);background-blend-mode:multiply,normal,normal;background-size:100% 100%,cover,cover;transition:opacity .68s ease;overflow:hidden}
+#intro.dismiss{opacity:0;pointer-events:none}
+.printstage{width:min(60vw,36vh,320px);display:flex;flex-direction:column;align-items:center;gap:clamp(23px,4.8vh,54px);transform:translateY(-1.3vh);transition:transform .68s cubic-bezier(.22,.6,.37,1)}
+#intro.dismiss .printstage{transform:translateY(-3vh) scale(.94)}
+.instant{position:relative;width:100%;aspect-ratio:.734;transform:rotate(-5.6deg);background:linear-gradient(112deg,#fffefae8,#f7f6f1de),var(--rag) center/cover;border-radius:4px;box-shadow:inset 0 0 1px white,0 1px 2px #412e1b61,3px 6px 7px #40230f2b,11px 20px 28px #41271130}
+.instant .exposure{position:absolute;inset:4.3% 5.5% 17.7%;overflow:hidden;border:1px solid #826e5b34;background:linear-gradient(135deg,#c0b5a3,#e1d6c6 35%,#d5c8b9 76%,#aea696)}
+.exposure img{object-fit:cover;opacity:0;will-change:opacity,filter}
+.exposure:after{content:'';position:absolute;inset:0;box-shadow:inset 0 1px 2px #3c34262b;background:var(--linen) center/210px;mix-blend-mode:multiply;opacity:.12}
+.instant .penname{position:absolute;bottom:0;left:0;width:100%;height:17.7%;display:flex;align-items:center;justify-content:center;font:clamp(24px,4.8vh,42px)/1 var(--script);color:#894956}
+.meter{width:83%;position:relative;display:flex;justify-content:center;align-items:center;gap:13px;color:#5c6443;font:24px/1.1 var(--bodyface);letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.meter:before,.meter:after{content:'';background:#9c9778;height:1px;flex:1;opacity:.6}
+.meter span{width:64px;text-align:center}
+#intro .skip{position:absolute;right:var(--edge);bottom:var(--bottom);height:44px;font:14px var(--sans);letter-spacing:.1em;color:#54553d;gap:3px;padding:0 12px}
+@media(max-width:940px){
+.brand{font-size:21px}
+#props .deskblossom{left:6%;bottom:1%}
+}
+@media(max-width:700px){
+#props .loose{width:46vw;bottom:-5%;left:-19%}
+#props .tea{width:43vw;right:-17%;top:-4%}
+#props .pen{right:1%;top:71%;height:30vh;width:2.7vh;transform:rotate(23deg)}
+#props .fall.a{bottom:9%;right:10%;width:15vw}
+#props .fall.c{display:none}
+#props .fall.b{left:14%;top:12%}
+#props .deskblossom{width:20vw;left:13%;bottom:-3%}
+#props .bowdesk{display:none}
+.brand{font-size:20px}
+#start{font-size:16px}
+#props .memory{display:none}
+.block.copy.compact{line-height:1.39}
+}
+@media(max-height:550px) and (orientation:landscape){
+#props .loose{width:39vh;bottom:-13%}
+#props .deskblossom{display:none}
+#start{bottom:1px;font-size:14px}
+#props .bowdesk{top:64%}
+#props .memory{top:23%}
+#intro .printstage{width:43vh;gap:5vh}
+.brand{font-size:18px}
+#props .tea{top:-14%}
+}
+@media(prefers-reduced-motion:reduce){
+#intro .printstage,.instant{transform:none}
+}
+@media(max-width:380px){
+.brand{font-size:17px}
+#props .fall.a{right:7%;bottom:13%}
+}
+@media(max-height:660px) and (orientation:portrait){
+#props .tea{right:-19%;top:-10%}
+#props .fall.a{display:none}
+}
+@media(max-height:600px) and (orientation:portrait){
+#props .loose{left:-22%;bottom:-9%}
+#props .deskblossom{display:none}
+}
+:root{
+ 
+ 
+ 
+ 
+ 
+ 
+ --film:sepia(.074) saturate(.93) brightness(1.012) contrast(.979);
+ --shadow:drop-shadow(.6px 1.3px .62px #47312645) drop-shadow(2.2px 4px 3.2px #3e211e28);
+ --float:drop-shadow(1px 2px 1.2px #34211151) drop-shadow(4px 7px 5px #41272547);
+ --paper-shadow:0 1px 2px #53362744,1.4px 4.5px 5.5px #402e1934;
+}
+.paper,.scrap.dragging,#readContent,dialog,#ui .pill,#ui .nav,#help,#intro .skip{font-family:var(--bodyface)}
+.paper .block,.scrap.dragging .block{font-family:var(--bodyface)}
+.block.titletext,.paper .brush,.scrap.dragging .brush,.tab,#start,dialog h2,#readContent h3{font-family:var(--writing);font-weight:400}
+.block.titletext{letter-spacing:.035em;color:#4e5737;line-height:1.35}
+.block.copy{letter-spacing:.01em}
+.block.heavy{font-weight:500;-webkit-text-stroke:.014em currentColor}
+.paper .block.hand,.scrap.dragging .hand{font-family:var(--hand)}
+.paper .block.script,.scrap.dragging .script{font-family:var(--script)}
+.paper .block.script.pink{color:#9e5262}
+.paper .micro,.paper .tiny,.paper [data-key^=num],.paper [data-key^=foot],.scrap.dragging .micro,.paper .block[data-key^=stat]{font-family:var(--bodyface);font-weight:600}
+.paper .block[data-key^=stat]{font-weight:500}
+.paper .micro{letter-spacing:.155em}
+.block[data-key^=internH],.block[data-key^=heading],.block[data-key=offer]{font-family:var(--writing);font-weight:400;-webkit-text-stroke:0}
+.block[data-key^=award],.block.nums{font-family:var(--bodyface);letter-spacing:.03em}
+.paper .cnstamp{font-family:var(--writing)}
+.brand{font-family:var(--bodyface);font-size:24px}
+#start{font-size:21px;letter-spacing:.1em}
+#nav em{font-family:var(--bodyface)}
+#nav label{font-size:15px}
+#help,#shut{font-size:15px}
+#book #tabs{gap:7px}
+#tabs .tab{height:86px;font-size:23.5px;letter-spacing:.1em;box-shadow:inset 0 1px .5px #f5f0d773,0 1px 2px #3a281b45,2px 4px 6px #37150933}
+#tabs .tab:nth-child(6){--t:#e1b3b0;color:#593637}
+#tabs .tab:nth-child(7){--t:#c3c8a6}
+#tabs .tab[aria-current]{box-shadow:inset -4px 0 #677049,1px 3px 6px #4a352d4a}
+#tabs .tab[aria-current]:nth-child(even){box-shadow:inset -4px 0 #994d61,1px 3px 6px #4a352d4a}
+#props .object>img,#props .object img,.scrap img,.coverdecor img{filter:var(--film)}
+#book .scrap.cut:not(.flat),#book .scrap.paperclip{filter:var(--shadow)}
+#book .scrap.cut.washipaper{opacity:.97;filter:drop-shadow(.3px .9px .6px #50352341)}
+#book .scrap.cut.corsage{filter:drop-shadow(1px 3px 1.5px #21130980) drop-shadow(5px 9px 6px #1408058c)}
+#book .scrap.filmstrip{filter:var(--float);box-shadow:-1px -.5px .5px #ddbb8194,1px 1px 1px #100b068c;overflow:hidden;border-radius:1.5px}
+#book .scrap.frame,#book .scrap.card,#book .scrap.photo,#book .scrap.post,#book .scrap.note{box-shadow:var(--paper-shadow)}
+#book .scrap.frame,#book .scrap.photo,#book .scrap.card{background:#fffdf4}
+.paper:after{background-image:var(--paper),var(--emulsion);background-size:385px,144px;opacity:.082;background-blend-mode:multiply}
+.paper .cotton{background:var(--emulsion) center/148px;mix-blend-mode:soft-light;opacity:.165}
+.paper.cover .cotton{display:block;inset:0 46px;border-radius:18px;opacity:.12}
+#scene:after{background-image:var(--shade),var(--emulsion);background-size:100% 100%,184px 184px;background-blend-mode:soft-light;opacity:.134}
+#props:after{background:var(--emulsion) center/178px;opacity:.068;mix-blend-mode:soft-light}
+#props .memory:after,.scrap.filmstrip:after,.scrap.photo:after,.scrap.frame:after,.scrap.card:after,.scrap.note:after{display:block;background-image:var(--emulsion);background-size:130px;mix-blend-mode:soft-light;opacity:.19}
+#book .scrap svg,#rings i{filter:sepia(.12) saturate(.9) contrast(.94)}
+#book.inflight:where(:not(.coverFlip)) .scrap.cut,#book.inflight:where(:not(.coverFlip)) .scrap.paperclip,#book.inflight:where(:not(.coverFlip)) .scrap img,#book.inflight:where(:not(.coverFlip)) .scrap svg{filter:none}
+#book.inflight:where(:not(.coverFlip)) .paper .cotton{opacity:.065}
+#book>.scrap.dragging{filter:var(--float);z-index:70!important}
+.coverdecor .lace{top:12px;left:5px;height:720px;width:55px;transform:rotate(-.55deg);filter:var(--float)}
+.coverdecor .lace img{position:absolute;width:720px;height:55px;left:55px;top:0;transform-origin:0 0;transform:rotate(90deg)}
+.coverdecor .edgetrim{position:absolute;width:433px;left:41px;top:714px;height:47px;filter:var(--float);overflow:hidden;transform:rotate(.35deg)}
+.coverdecor .edgetrim img{width:684px;height:47px}
+.coverdecor .hide{filter:var(--film)}
+#props .memory .mask{opacity:.93}
+#props .memclip{opacity:.89}
+#props .pen{filter:sepia(.12) saturate(.87) drop-shadow(4px 7px 4px #301b0e7d) drop-shadow(10px 17px 8px #28180959)}
+.paper[data-page="7"]{background:
+  linear-gradient(180deg,#f7efddc4 0%,#fffaeb54 16%,#fff5e519 57%,#f5e9de30 80%,#f7f0dd88 89%,#fcf6e9f7 92%),
+  var(--botanical) center/cover}
+.paper[data-page="8"]{background:
+  linear-gradient(#fbf8ece8,#fbf7eddf 41%,#fff8f0ed 69%,#fcf4e5f0),
+  var(--botanical) center/cover}
+.paper[data-page="7"] .titletext,.paper[data-page="7"] .script{color:#693a3f;text-shadow:1px 1px 1px #fffcf0}
+.wine,.roseink{color:#8c4555}
+.paper .event{font-weight:500;letter-spacing:.004em}
+#book .scrap.cut.backdrop{opacity:.93;filter:drop-shadow(1.5px 2px 2px #38231f40)}
+#book .scrap.wardrobe{filter:drop-shadow(.6px 1.5px 1px #38271e52) drop-shadow(3.5px 7px 4.5px #3d291d59)}
+#book .wardrobe img{object-fit:contain}
+.scrap.labelcheck,.scrap.vellum{box-shadow:1px 2px 3px #4a341928}
+.scrap.labelcheck:before,.scrap.vellum:before{position:absolute;inset:3px;content:'';border:1px dashed #89525a73}
+.scrap.memo{border-top:1px solid #fffcf2}
+.scrap.palette{border-radius:1px}
+.scrap.palette:before{content:'';position:absolute;inset:4px;border:1px solid #86825a69}
+dialog .pill{box-shadow:none;border-color:#c2b8a5}
+dialog h2{font-size:26px}
+#readContent p{font-size:18px}
+#readContent h3{font-size:23px}
+#readContent .debaterow{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #95635130;padding-bottom:7px;gap:8px;font-size:16px}
+#readContent .debaterow b{font-family:var(--writing);font-size:18px;color:#8b4755;font-weight:400;white-space:nowrap}
+@media(max-width:940px){
+.brand{font-size:21px}
+}
+@media(max-width:700px){
+.brand{font-size:20px}
+#start{font-size:19px}
+#nav label{font-size:13px}
+#tabs .tab{font-size:25px}
+#props .pen{filter:drop-shadow(4px 7px 4px #31150e6d)}
+}
+@media(max-width:360px){
+.brand{font-size:17px}
+#start{font-size:17px}
+}
+@media(max-height:550px) and (orientation:landscape){
+#start{font-size:16px}
+.brand{font-size:18px}
+#tabs .tab{font-size:25px}
+}
+.elastic .locket{position:absolute;top:-6px;right:27px;width:45px;height:74px;transform-origin:top center;transform:rotate(7deg);filter:var(--float)}
+.elastic .locket img{filter:var(--film)}
+.lifeAlbum{display:flex;align-items:center;gap:5px;padding:10px 0}
+.lifeAlbum img{width:32%;height:auto;max-height:38dvh;object-fit:contain;filter:var(--film)}
+#readContent .lifeAlbum + p{font-family:var(--writing);font-size:23px;color:#8c4555}
+#book .scrap.palette:after{
+ display:block;inset:14% 7% auto;height:37%;opacity:1;mix-blend-mode:normal;
+ background:radial-gradient(circle closest-side,#7c4949 92%,transparent 98%) 0% center/20% 100%,
+ radial-gradient(circle closest-side,#d89987 92%,transparent 98%) 25% center/20% 100%,
+ radial-gradient(circle closest-side,#efd7bd 92%,transparent 98%) 50% center/20% 100%,
+ radial-gradient(circle closest-side,#a8b092 92%,transparent 98%) 75% center/20% 100%,
+ radial-gradient(circle closest-side,#637051 92%,transparent 98%) 100% center/20% 100%;
+ background-repeat:no-repeat;
+}
+:root{font-synthesis:none}
+#book .block,dialog,button,.nav,.paper,.pill,.tab,#nav label,#nav em,.meter,.pdfLink,#readContent,#tips b,#readContent h3,dialog strong{font-weight:400}
+.paper .block,.scrap.dragging .block,.block.titletext{font-family:var(--bodyface)}
+#book .block.heavy,#book .block.titletext{font-weight:400;-webkit-text-stroke:.011em}
+#book .block.titletext{letter-spacing:.02em;-webkit-text-stroke:.018em}
+#book .block.copy{letter-spacing:.004em}
+#book .block[data-key^="stat"]{font-family:var(--bodyface);font-weight:400;letter-spacing:.01em}
+#book .paper .block.listInk{font-family:var(--bodyface);font-weight:400;line-height:1.32;-webkit-text-stroke:0;letter-spacing:0;white-space:pre-wrap}
+#book .listInk.end{color:#8d4452}
+#readContent .debaterow,#readContent .debaterow b{font:19px/1.35 var(--bodyface);letter-spacing:0}
+#readContent .debaterow{gap:6px}
+#readContent .debaterow b{flex-shrink:0}
+#book .block.hand,#book .scrap.dragging .block.hand{font-family:var(--hand)}
+#book .block.script,#book .scrap.dragging .block.script{font-family:var(--script)}
+#book .block[data-key^=tag],#book .micro,#book .tiny{font-weight:400;letter-spacing:.09em}
+#book .block[data-key^=num],#book .block[data-key^=foot]{font-weight:400}
+#shut,#help,#nav label,#nav .read span,#nav .read em,#nav em,#intro .skip{font-size:17px}
+#book .paper .block[data-key=offer],#book .paper .block[data-key^=internH]{-webkit-text-stroke:.014em}
+#ui .brand{font:30px/1.32 var(--script);letter-spacing:0;padding:3px;overflow:visible}
+#ui .brand span{padding:0 5px}
+#tips p,dialog .pill{font-size:17px}
+dialog details{font-size:16px}
+@media(max-width:700px){
+#ui .brand{font-size:25px;gap:0}
+#intro .skip,#nav label,#nav em,#nav .read span,#nav .read em{font-size:16px}
+#book #tabs .tab{font-size:26px}
+}
+@media(max-width:365px){
+#ui .brand{font-size:22px}
+#readContent .debaterow,#readContent .debaterow b{font-size:17px}
+}
+@media(max-width:700px) and (orientation:portrait){
+#scene:not(.open) #props .fall.a{bottom:8%;right:7%}
+}
+#book .paper.cover{cursor:default}
+.cover .tie{position:absolute;left:372px;top:-48px;width:216px;height:348px;z-index:610;pointer-events:none;transform-origin:120px 75px}
+.cover .silk{position:absolute;inset:0;transform-origin:120px 75px;pointer-events:none;filter:var(--film) drop-shadow(1.6px 3.5px 2px #1a0b087d) drop-shadow(4px 7px 6px #1d090849)}
+.cover .silkKnot{filter:var(--film) drop-shadow(.7px 2px 1.5px #38181380)}
+.cover .elastic{position:absolute;pointer-events:none;z-index:310;top:53%;left:43px;right:34px;height:6px;transform:rotate(-2.4deg)}
+.elastic .straight{position:absolute;inset:0;border-radius:2px;background:linear-gradient(#11090a,#46312c 30%,#271515 66%,#160f0f);box-shadow:1px 2px 1px #1d0c099e,2px 5px 6px #15080670}
+.elastic>svg{position:absolute;inset:0;overflow:visible;display:none}
+.elastic.stretch{z-index:900}
+.elastic.stretch>svg{display:block}
+.elastic.stretch>.straight{display:none}
+.elastic.stretch>.locket{will-change:transform}
+#book .strapHandle{position:absolute;display:block;left:0;top:-33px;width:100%;height:72px;background:transparent;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-touch-callout:none;border-radius:28px}
+#book .strapHandle .charmHit{position:absolute;right:9px;top:21px;width:81px;height:99px;touch-action:none;border-radius:45%}
+#book .strapHandle:focus-visible{outline:2px dashed #ffe8b7;outline-offset:2px}
+#book.busy .strapHandle{pointer-events:none}
+@media(pointer:coarse),(max-width:450px){
+#book .strapHandle{height:92px;top:-43px}
+#book .strapHandle .charmHit{top:31px}
+}
+body.pulling,body.pulling *{cursor:grabbing!important;user-select:none!important}
+body.pulling #ui *{pointer-events:none!important}
+#ui #start{pointer-events:none;font-size:22px;white-space:nowrap;letter-spacing:.035em;font-weight:400;color:#fff6df;gap:7px}
+#ui #start svg:last-child{width:42px}
+@media(max-width:700px){
+#ui #start{font-size:19px;gap:4px}
+#ui #start svg:first-child{display:none}
+#ui #start svg:last-child{width:32px}
+}
+@media(max-width:350px),(max-height:480px){
+#ui #start{font-size:17px}
+#ui #start svg:last-child{width:28px}
+}
+.contacts{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.paper>.contacts{position:absolute;left:62px;top:243px;width:219px;z-index:405;transform:rotate(-1.3deg)}
+.contacts .channel{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:1px 0;height:63px;min-width:0;font:19px/1 var(--bodyface);letter-spacing:0;color:#824456;white-space:nowrap;touch-action:manipulation}
+.contacts .channel svg{width:28px;height:28px;filter:drop-shadow(0 1px 0 #fffcf3)}
+.contacts .channel:nth-child(even){color:#4c613c}
+.contacts .channel:before{content:"";position:absolute;width:41px;height:37px;top:1px;left:50%;transform:translateX(-50%) rotate(-6deg);background:#e6c2b45c;z-index:-1;border-radius:52% 46% 60% 47%;transition:transform .2s}
+.contacts .channel:nth-child(even):before{background:#bec8a86e;transform:translateX(-50%) rotate(18deg)}
+.contacts .channel:hover:before,.contacts .channel:focus-visible:before{transform:translateX(-50%) scale(1.1)}
+.pdfLink{display:inline-flex;justify-content:center;align-items:center;gap:9px;color:#fff8e8;text-decoration:none;white-space:nowrap;background:#606e48;border:1px solid #536440;border-radius:34px;box-shadow:0 2px 3px #41281833,inset 0 1px 1px #e9efcd4d;touch-action:manipulation;position:relative;height:50px;width:200px;font-size:21px}
+.paper>.pdfLink{position:absolute;z-index:405;left:61px;top:594px;transform:rotate(-1deg)}
+.pdfLink:after{position:absolute;content:'';inset:4px;border:1px dashed #f9f7e169;border-radius:inherit}
+.pdfLink svg{width:20px;height:20px}
+#readContent .contacts{position:relative;z-index:0;margin:6px auto 16px;max-width:305px}
+#readContent a.pdfLink{display:flex;color:#fff8e8;margin:12px auto;font-size:19px}
+dialog:has(.contactSlip){width:min(375px,92vw);max-height:93dvh;padding:20px 23px 24px;background:linear-gradient(#fffaf3e3,#fffaf1e6),var(--rag) center/cover}
+dialog:has(.contactSlip) h2{margin:0 0 15px;font-size:28px;color:#5a6141}
+.contactSlip{display:flex;align-items:center;flex-direction:column;text-align:center}
+.contactSlip .slipMark{width:42px;height:42px;color:#994e60;margin:8px 0 16px}
+.contactSlip:has(.qr) .slipMark{display:none}
+.contactSlip .qr{width:min(232px,65vw,42dvh);height:auto;aspect-ratio:1;object-fit:contain;background:white;box-shadow:0 1px 2px #2e221729,1px 4px 8px #2b1c1824;border:6px solid white;-webkit-touch-callout:default;pointer-events:auto;user-select:auto}
+.contactSlip .scanHint{font-size:17px;margin:7px 0 12px;font-weight:400;color:#68704c}
+.accountLabel{font-size:16px;color:#8a4c55}
+.account{color:#373f30;font:clamp(22px,6vw,28px)/1.38 var(--bodyface);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;letter-spacing:.025em;max-width:100%}
+a.account{text-decoration-color:#78524570;text-underline-offset:5px}
+.actions{margin-top:18px;display:flex;gap:10px;justify-content:center;align-items:center}
+.actions .pill{font:17px/1 var(--bodyface);gap:6px;padding:0 14px;min-height:42px;text-decoration:none}
+.actions .pill svg,.backToReader svg{width:17px;height:17px}
+.actions .solid{color:white}
+.backToReader{margin-top:14px;font-size:16px;min-height:30px;color:#774b47}
+dialog .clipSource{position:fixed;left:0;top:0;opacity:.001;width:1px;height:1px;pointer-events:none}
+@media(max-width:365px){
+.actions .pill{padding:0 10px;gap:4px;font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+dialog:has(.contactSlip .qr){width:min(580px,94vw);padding:15px}
+.contactSlip:has(.qr){display:grid;grid-template-columns:42% 58%;justify-items:center;align-items:center}
+.contactSlip .qr{grid-row:1/7;width:min(37vw,57dvh)}
+.contactSlip .scanHint{margin:0}
+.contactSlip .actions{margin-top:8px}
+}
+#scene:not(.open) #book:not(.coverFlip) :is(#bed,#leftskin,#rings,#tabs){display:none}
+#book.coverFlip :is(#bed,#rings,#tabs,#leftskin){transition:none;visibility:visible}
+#book.coverFlip #stack{perspective-origin:0% 50%;perspective:var(--p)}
+#book.coverFlip .lid,#book.coverFlip .innerlid,#book.coverFlip .underleaf{
+ -webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;pointer-events:none
+}
+#book.coverFlip .lid{transform-origin:0 50%;z-index:5}
+#book.coverFlip .innerlid{transform-origin:100% 50%;z-index:4}
+#book.coverFlip .underleaf,#book.coverFlip #bed{transform-origin:50% 50%}
+#book.coverFlip .underleaf{z-index:1}
+#book.coverFlip :is(#bed,#leftskin,#tabs,#rings){will-change:transform,opacity}
+#props,#book.ready{will-change:transform}
+#book.ready #stack{perspective:var(--p)}
+#book.ready #stack>.paper{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#book.coverFlip .paper:not(.cover){contain:layout paint style}
+#book.coverFlip.staging .lid{
+ opacity:.002!important;transform:translateZ(0) scale(.84,.79)!important;transform-origin:50% 50%!important;z-index:0
+}
+#book.coverFlip.staging .underleaf{z-index:1}
+#props .fall.b{will-change:opacity}
+@media(max-width:700px) and (orientation:portrait){
+#props .fall.a{will-change:transform}
+#scene:not(.open) #props .fall.a{bottom:9%;right:10%;transform:translate3d(3vw,1vh,0) rotate(-125deg)}
+}
+@media(max-width:380px) and (orientation:portrait){
+#scene:not(.open) #props .fall.a{bottom:13%;right:7%;transform:translate3d(0,5vh,0) rotate(-125deg)}
+}
+@font-face{font-family:Wen;src:url("./assets/wen.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Brush;src:url("./assets/brush.woff2") format("woff2");font-display:swap}
+
+
+
+.head{min-height:40px}
+@media(max-width:700px){.head{min-height:38px}}
+@media(max-height:550px) and (orientation:landscape){.head{min-height:34px}}
+
+</style>
+</head>
+<body>
+<script id="data" type="application/json">{"texts":{"cover":"Portfolio","name":"李瑷彤","nameEn":"AITONG LI","role":"AI 产品经理实习生","email":"2331234699@qq.com","phone":"+86 173 2322 1773","bio":"我是李瑷彤 可以叫我小爱～\nESFP天秤座\n做事细心效率高（最j的p人）\n喜欢尝试新鲜事物 时刻保持学习状态～","portrait":"Aitong Li","info":"产品  /  数据分析","school":"西南石油大学","dates":"2023.09  —  2027.06","major":"经济学本科在读","courses":"2023级本科生代表\n2次校级奖学金","school2":"香港理工大学","dates2":"2027.09  —  2028.06","major2":"商业管理硕士","offer":"已获录取","internDate":"2026.07  —  2026.10","company":"快手科技有限公司","job":"AI 产品经理实习生（电商）","city":"杭州","internH1":"AI 智能外呼","intern1":"设计五轮对话，分别识别商家开店和投流意向，每天自动初筛超 6 万条线索。","internH2":"服务商工作台","intern2":"将首销进度分为五档，按经营类型分配任务，覆盖超 4,600 家服务商。","internH3":"星级榜单与企业微信","intern3":"将电商与品牌榜单分开，设计企微多店铺关联功能，推动 5 项需求上线。","proj1":"奶茶 DNA","proj2":"今天喝什么","type1":"微信小程序   /   已上线","story1":"选不出奶茶时，抽个盲盒试试。喝完顺手打卡，记下自己喜欢的口味。","story2":"我用codex和Claude code验证原型，从构思到上线只用 5 天，迎接了第一批用户","stat1":"2,700%","stat2":"5.0+","metric1":"首周日新增用户峰值环比增长","metric2":"核心用户日均 PV / UV","comp1":"同程旅游创意大赛","comp2":"雀巢 CEO 挑战赛","comp3":"全国商业精英国际贸易挑战赛","comp4":"毕马威 ESG 案例分析大赛","award1":"全球 TOP 5","award2":"全球 TOP 100","award3":"全国一等奖","award4":"全球 TOP 80","heading0":"产品","heading1":"数据","heading2":"AI 协作","heading3":"语言","skills":"用户研究、需求分析、规划与增长策略","tools":"原型设计    Figma  /  Axure","data":"Excel  /  SQL  /  Python  /  R","analytics":"RFM 用户分层、行为分析、指标体系","ai1":"Claude Code  /  Codex  /  OpenCode","ai2":"Google AI Studio","languages":"雅思 7.0    /    CET-6","ielts":"听力 7.5    阅读 7.0    口语 7.0","vol":"VOL.  01     /     2026","uTitle":"Spring","drink":"Tea time","mood":"little joys","tag1":"PERSONAL  JOURNAL","tit1":"关于我","entit1":"Hello there","num1":"N°  01","foot1":"01    /    08","tag2":"SCHOOL  DAYS","tit2":"教育经历","entit2":"Education","num2":"N°  02","foot2":"02    /    08","tag3":"WORK  DIARY","tit3":"实习经历","entit3":"Experience","num3":"N°  03","foot3":"03    /    08","tag4":"PRODUCT  NOTES","tit4":"个人项目","entit4":"Projects","num4":"N°  04","foot4":"04    /    08","tag5":"SELECTED  AWARDS","tit5":"竞赛荣誉","entit5":"Honors","num5":"N°  05","foot5":"05    /    08","tag6":"CONTACT  &  SKILLS","tit6":"个人简历","entit6":"Résumé","num6":"N°  06","foot6":"06    /    08","foot7":"07    /    08","tag7":"OFF  DUTY","num7":"N°  07","tit7":"生活与爱好","entit7":"My Days","winterNote":"Snow day","checks":"格纹与花束","paletteTitle":"My colors","foot8":"08    /    08","tag8":"DEBATE  JOURNAL","num8":"N°  08","tit8":"辩论","entit8":"Debate","debateNote":"我的赛场手记","debateSub":"On the record","event1":"纵横杯华语辩论赛","prize1":"单场最佳辩手","event2":"四川省国际人道问题辩论赛","prize2":"亚军","event3":"龙泉防艾赛","prize3":"8 强","event4":"逐鹿杯网络辩论赛","prize4":"36 强","event5":"校辩论赛","prize5":"优秀队伍","event6":"校新生辩论赛","prize6":"冠军","event7":"校千辩万化","prize7":"冠军","qq":"2331234699","wechat":"Aiiiiii_0926","qqImage":"qqCode","wechatImage":"wechatCode"},"pages":[{"blocks":[{"key":"cover","x":175,"y":540,"w":157,"h":51,"size":36,"style":"script gold middle","r":-90},{"key":"vol","x":300,"y":704,"w":148,"h":16,"size":11,"style":"micro middle gold","r":0}],"items":[{"id":"s0_1","src":"strip","x":301,"y":24,"w":143,"h":681,"r":0.3,"style":"filmstrip","color":null,"z":1},{"id":"s0_2","src":"bouquet","x":27,"y":13,"w":285,"h":675,"r":-1,"style":"cut corsage","color":null,"z":2}]},{"blocks":[{"key":"tag1","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num1","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit1","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit1","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot1","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"info","x":62,"y":459,"w":351,"h":49,"size":29,"style":"heavy olive","r":0,"typography":{"face":"vintageScript"}},{"key":"bio","x":63,"y":514,"w":438,"h":135,"size":21,"style":"copy","r":0,"typography":{"face":"body"}}],"items":[{"id":"s1_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s1_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s1_3","src":"rose","x":-65,"y":263,"w":646,"h":197,"r":-3,"style":"cut flat","color":null,"z":3},{"id":"s1_4","src":"swatch","x":45,"y":163,"w":207,"h":232,"r":-9,"style":"note dotted-mint","color":"#b1bd94","z":4},{"id":"s1_5","src":"art42","x":318,"y":149,"w":147,"h":210.86,"r":9,"style":"cut artpiece","color":null,"z":5},{"id":"s1_6","src":"meadow","x":258,"y":165,"w":198,"h":147,"r":9,"style":"photo","color":null,"z":6},{"id":"s1_7","src":"art112","x":352,"y":241,"w":115,"h":149.95,"r":12,"style":"cut artpiece","color":null,"z":7},{"id":"s1_8","src":"profile","x":99,"y":153,"w":208,"h":272,"r":-5,"style":"frame portrait","color":null,"z":8,"captions":[{"key":"portrait","x":0.23076923076923078,"y":0.8713235294117647,"w":0.6490384615384616,"h":0.11397058823529412,"r":0,"size":0.10576923076923077,"style":"hand middle"}]},{"id":"s1_9","src":"art11","x":133,"y":136,"w":129,"h":37.62,"r":-9,"style":"cut washipaper","color":null,"z":9},{"id":"s1_10","src":"art49","x":39,"y":177,"w":86,"h":77.91,"r":-9,"style":"cut artpiece","color":null,"z":10},{"id":"s1_11","src":"swatch","x":298,"y":278,"w":179,"h":109,"r":4,"style":"note namecard","color":"#f7f0de","z":11,"captions":[{"key":"name","x":0,"y":0.11009174311926606,"w":1,"h":0.4954128440366973,"r":0,"size":0.18994413407821228,"style":"heavy olive middle"},{"key":"nameEn","x":0.027932960893854747,"y":0.5871559633027523,"w":0.9441340782122905,"h":0.23853211009174313,"r":0,"size":0.07262569832402235,"style":"micro muted middle"}]},{"id":"s1_12","src":"art85","x":425,"y":247,"w":78,"h":54.35,"r":16,"style":"cut artpiece","color":null,"z":12},{"id":"s1_13","src":"art14","x":32,"y":333,"w":128,"h":121.01,"r":-9,"style":"cut artpiece","color":null,"z":13},{"id":"s1_14","src":"art94","x":129,"y":415,"w":31,"h":31.24,"r":9,"style":"cut artpiece","color":null,"z":14},{"id":"s1_15","src":"art56","x":368,"y":374,"w":132,"h":79.4,"r":10,"style":"cut artpiece","color":null,"z":15},{"id":"s1_16","src":"art117","x":423,"y":132,"w":75,"h":69.9,"r":13,"style":"cut artpiece","color":null,"z":16},{"id":"s1_17","src":"swatch","x":311,"y":398,"w":32,"h":32,"r":0,"style":"swatch circle paperdot","color":"#acb478","z":17},{"id":"s1_18","src":"swatch","x":279,"y":419,"w":25,"h":25,"r":0,"style":"swatch circle paperdot","color":"#d78693","z":18},{"id":"s1_19","src":"heart","x":476,"y":188,"w":35,"h":34,"r":-16,"style":"blush","color":null,"z":19},{"id":"s1_20","src":"art95","x":436,"y":411,"w":60,"h":94.21,"r":38,"style":"cut artpiece","color":null,"z":20},{"id":"s1_21","src":"art109","x":483,"y":626,"w":38,"h":38.75,"r":12,"style":"cut artpiece","color":null,"z":21}]},{"blocks":[{"key":"tag2","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num2","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit2","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit2","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot2","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"school","x":62,"y":371,"w":232,"h":49,"size":30,"style":"heavy olive","r":0},{"key":"dates","x":280,"y":380,"w":219,"h":32,"size":16,"style":"tiny end muted nums","r":0},{"key":"major","x":62,"y":422,"w":448,"h":36,"size":21,"style":"heavy","r":0},{"key":"courses","x":62,"y":464,"w":442,"h":60,"size":19,"style":"copy compact","r":0},{"key":"school2","x":62,"y":547,"w":224,"h":49,"size":30,"style":"heavy olive","r":0},{"key":"dates2","x":280,"y":555,"w":219,"h":32,"size":16,"style":"tiny end muted nums","r":0},{"key":"major2","x":62,"y":600,"w":150,"h":35,"size":22,"style":"heavy","r":0},{"key":"offer","x":218,"y":598,"w":110,"h":37,"size":19,"style":"heavy pink middle","r":0}],"items":[{"id":"s2_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s2_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s2_3","src":"swatch","x":57,"y":172,"w":371,"h":175,"r":-4,"style":"note dotted-pink","color":"#edc6cb","z":3},{"id":"s2_4","src":"art106","x":25,"y":202,"w":127,"h":104.28,"r":-17,"style":"cut artpiece","color":null,"z":4},{"id":"s2_5","src":"library","x":96,"y":153,"w":291,"h":170,"r":-3,"style":"card","color":null,"z":5},{"id":"s2_6","src":"sakura","x":325,"y":171,"w":161,"h":188,"r":6,"style":"frame","color":null,"z":6,"captions":[{"key":"uTitle","x":0.024844720496894408,"y":0.8031914893617021,"w":0.6459627329192547,"h":0.17553191489361702,"r":0,"size":0.14285714285714285,"style":"hand middle"}]},{"id":"s2_7","src":"art9","x":195,"y":124,"w":116,"h":67.1,"r":7,"style":"cut washipaper","color":null,"z":7},{"id":"s2_8","src":"art13","x":31,"y":131,"w":105,"h":103.62,"r":-8,"style":"cut artpiece","color":null,"z":8},{"id":"s2_9","src":"art40","x":62,"y":242,"w":103,"h":122.26,"r":-12,"style":"cut artpiece","color":null,"z":9},{"id":"s2_10","src":"art43","x":140,"y":266,"w":92,"h":93.18,"r":17,"style":"cut artpiece","color":null,"z":10},{"id":"s2_11","src":"stamp","x":204,"y":263,"w":154,"h":108,"r":-14,"style":"seal","color":null,"z":11},{"id":"s2_12","src":"art88","x":432,"y":279,"w":72,"h":72,"r":11,"style":"cut artpiece","color":null,"z":12},{"id":"s2_13","src":"art6","x":405,"y":134,"w":99,"h":67.05,"r":11,"style":"cut artpiece","color":null,"z":13},{"id":"s2_14","src":"swatch","x":480,"y":228,"w":38,"h":38,"r":0,"style":"swatch circle paperdot","color":"#b5bf86","z":14},{"id":"s2_15","src":"art94","x":20,"y":368,"w":35,"h":35.28,"r":23,"style":"cut artpiece","color":null,"z":15},{"id":"s2_16","src":"line","x":62,"y":533,"w":435,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":16},{"id":"s2_17","src":"loop","x":210,"y":596,"w":125,"h":42,"r":-5,"style":"blush","color":null,"z":17},{"id":"s2_18","src":"art17","x":403,"y":582,"w":50,"h":82.27,"r":51,"style":"cut artpiece","color":null,"z":18}]},{"blocks":[{"key":"tag3","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num3","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit3","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit3","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot3","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"internDate","x":64,"y":306,"w":235,"h":31,"size":17,"style":"tiny white nums","r":0},{"key":"city","x":405,"y":304,"w":89,"h":30,"size":19,"style":"white end heavy","r":0},{"key":"company","x":62,"y":359,"w":227,"h":45,"size":27,"style":"heavy olive","r":0},{"key":"job","x":283,"y":364,"w":217,"h":35,"size":18,"style":"heavy end muted","r":0},{"key":"internH1","x":63,"y":414,"w":438,"h":26,"size":20,"style":"heavy pink","r":0},{"key":"intern1","x":63,"y":439,"w":440,"h":53,"size":19.3,"style":"copy compact","r":0},{"key":"internH2","x":63,"y":493,"w":438,"h":26,"size":20,"style":"heavy pink","r":0},{"key":"intern2","x":63,"y":518,"w":440,"h":53,"size":19.3,"style":"copy compact","r":0},{"key":"internH3","x":63,"y":572,"w":438,"h":26,"size":20,"style":"heavy pink","r":0},{"key":"intern3","x":63,"y":597,"w":440,"h":55,"size":19.3,"style":"copy compact","r":0}],"items":[{"id":"s3_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s3_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s3_3","src":"sage","x":-57,"y":219,"w":652,"h":141,"r":-3,"style":"cut flat","color":null,"z":3},{"id":"s3_4","src":"draw","x":62,"y":167,"w":157,"h":131,"r":-9,"style":"card","color":null,"z":4},{"id":"s3_5","src":"studio","x":189,"y":151,"w":262,"h":148,"r":4,"style":"card","color":null,"z":5},{"id":"s3_6","src":"art8","x":261,"y":130,"w":103,"h":36.94,"r":0,"style":"cut washipaper","color":null,"z":6},{"id":"s3_7","src":"art79","x":34,"y":207,"w":119,"h":95.82,"r":-10,"style":"cut artpiece","color":null,"z":7},{"id":"s3_8","src":"art64","x":140,"y":225,"w":77,"h":77.33,"r":6,"style":"cut artpiece","color":null,"z":8},{"id":"s3_9","src":"art69","x":369,"y":136,"w":105,"h":162.55,"r":18,"style":"cut artpiece","color":null,"z":9},{"id":"s3_10","src":"art21","x":412,"y":218,"w":76,"h":83.19,"r":5,"style":"cut artpiece","color":null,"z":10},{"id":"s3_11","src":"art91","x":465,"y":163,"w":44,"h":42.19,"r":11,"style":"cut artpiece","color":null,"z":11},{"id":"s3_12","src":"swatch","x":29,"y":165,"w":42,"h":42,"r":0,"style":"swatch circle paperdot","color":"#db999f","z":12},{"id":"s3_13","src":"clip","x":91,"y":143,"w":21,"h":63,"r":-8,"style":"paperclip","color":null,"z":13},{"id":"s3_14","src":"art97","x":230,"y":271,"w":47,"h":51.39,"r":-7,"style":"cut artpiece","color":null,"z":14},{"id":"s3_15","src":"art101","x":9,"y":531,"w":40,"h":34.06,"r":14,"style":"cut artpiece","color":null,"z":15}]},{"blocks":[{"key":"tag4","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num4","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit4","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit4","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot4","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"proj1","x":280,"y":158,"w":218,"h":54,"size":38,"style":"heavy olive","r":0},{"key":"proj2","x":281,"y":213,"w":214,"h":45,"size":28,"style":"heavy olive","r":0},{"key":"type1","x":282,"y":261,"w":223,"h":30,"size":17,"style":"muted heavy","r":0},{"key":"story1","x":282,"y":303,"w":218,"h":136,"size":19.6,"style":"copy compact","r":0},{"key":"story2","x":63,"y":467,"w":438,"h":86,"size":20,"style":"copy compact","r":0},{"key":"stat1","x":58,"y":553,"w":245,"h":58,"size":43,"style":"heavy pink middle","r":0},{"key":"metric1","x":59,"y":609,"w":243,"h":30,"size":16,"style":"heavy middle","r":0},{"key":"stat2","x":312,"y":553,"w":192,"h":58,"size":43,"style":"heavy pink middle","r":0},{"key":"metric2","x":306,"y":609,"w":199,"h":30,"size":16,"style":"heavy middle","r":0}],"items":[{"id":"s4_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s4_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s4_3","src":"swatch","x":49,"y":158,"w":205,"h":250,"r":-4,"style":"note dotted-mint","color":"#bbc49b","z":3},{"id":"s4_4","src":"hill","x":76,"y":162,"w":175,"h":164,"r":5,"style":"frame","color":null,"z":4,"captions":[{"key":"drink","x":0.12,"y":0.08536585365853659,"w":0.8,"h":0.21341463414634146,"r":0,"size":0.13142857142857142,"style":"hand middle white"}]},{"id":"s4_5","src":"art90","x":40,"y":248,"w":106,"h":79.43,"r":-9,"style":"cut artpiece","color":null,"z":5},{"id":"s4_6","src":"cup","x":135,"y":217,"w":153,"h":153,"r":9,"style":"cut","color":null,"z":6},{"id":"s4_7","src":"art60","x":106,"y":302,"w":39,"h":49.72,"r":5,"style":"cut artpiece","color":null,"z":7},{"id":"s4_8","src":"art5","x":94,"y":134,"w":96,"h":42.62,"r":-3,"style":"cut washipaper","color":null,"z":8},{"id":"s4_9","src":"art109","x":23,"y":196,"w":62,"h":63.23,"r":-9,"style":"cut artpiece","color":null,"z":9},{"id":"s4_10","src":"art58","x":47,"y":340,"w":99,"h":104.85,"r":-12,"style":"cut artpiece","color":null,"z":10},{"id":"s4_11","src":"art49","x":164,"y":343,"w":82,"h":74.29,"r":13,"style":"cut artpiece","color":null,"z":11},{"id":"s4_12","src":"art118","x":462,"y":150,"w":37,"h":43.99,"r":16,"style":"cut artpiece","color":null,"z":12},{"id":"s4_13","src":"line","x":63,"y":456,"w":437,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":13},{"id":"s4_14","src":"swatch","x":-18,"y":554,"w":592,"h":97,"r":0,"style":"band","color":"#efccd1","z":14},{"id":"s4_15","src":"art98","x":453,"y":542,"w":54,"h":54.83,"r":-13,"style":"cut artpiece","color":null,"z":15},{"id":"s4_16","src":"heart","x":34,"y":559,"w":45,"h":44,"r":-12,"style":"blush","color":null,"z":16}]},{"blocks":[{"key":"tag5","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num5","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit5","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit5","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot5","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"comp1","x":62,"y":377,"w":290,"h":40,"size":22,"style":"listInk","r":0},{"key":"award1","x":354,"y":377,"w":144,"h":40,"size":22,"style":"listInk wine end","r":0},{"key":"comp2","x":62,"y":445,"w":290,"h":40,"size":22,"style":"listInk","r":0},{"key":"award2","x":354,"y":445,"w":144,"h":40,"size":22,"style":"listInk wine end","r":0},{"key":"comp3","x":62,"y":513,"w":290,"h":40,"size":22,"style":"listInk","r":0},{"key":"award3","x":354,"y":513,"w":144,"h":40,"size":22,"style":"listInk wine end","r":0},{"key":"comp4","x":62,"y":581,"w":290,"h":40,"size":22,"style":"listInk","r":0},{"key":"award4","x":354,"y":581,"w":144,"h":40,"size":22,"style":"listInk wine end","r":0}],"items":[{"id":"s5_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s5_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s5_3","src":"swatch","x":-13,"y":204,"w":578,"h":140,"r":0,"style":"note dotted-mint","color":"#b9c09e","z":3},{"id":"s5_4","src":"ridge","x":61,"y":163,"w":129,"h":157,"r":-6,"style":"card","color":null,"z":4},{"id":"s5_5","src":"art42","x":167,"y":151,"w":121,"h":173.56,"r":1,"style":"cut artpiece","color":null,"z":5},{"id":"s5_6","src":"meadow","x":228,"y":154,"w":226,"h":183,"r":6,"style":"frame","color":null,"z":6,"captions":[{"key":"mood","x":0.02654867256637168,"y":0.7923497267759563,"w":0.9469026548672567,"h":0.18032786885245902,"r":0,"size":0.10176991150442478,"style":"middle hand"}]},{"id":"s5_7","src":"art10","x":302,"y":133,"w":118,"h":35.69,"r":10,"style":"cut washipaper","color":null,"z":7},{"id":"s5_8","src":"art67","x":197,"y":272,"w":78,"h":70.7,"r":-9,"style":"cut artpiece","color":null,"z":8},{"id":"s5_9","src":"art34","x":410,"y":139,"w":102,"h":80.6,"r":12,"style":"cut artpiece","color":null,"z":9},{"id":"s5_10","src":"art62","x":46,"y":137,"w":67,"h":65.18,"r":-19,"style":"cut artpiece","color":null,"z":10},{"id":"s5_11","src":"art74","x":57,"y":198,"w":142,"h":176.79,"r":-17,"style":"cut artpiece","color":null,"z":11},{"id":"s5_12","src":"art127","x":303,"y":196,"w":77,"h":84.62,"r":-10,"style":"cut artpiece","color":null,"z":12},{"id":"s5_13","src":"art75","x":404,"y":242,"w":107,"h":114.09,"r":13,"style":"cut artpiece","color":null,"z":13},{"id":"s5_14","src":"swatch","x":497,"y":207,"w":36,"h":36,"r":0,"style":"swatch circle paperdot","color":"#daa7a5","z":14},{"id":"s5_15","src":"art29","x":216,"y":154,"w":59,"h":65.48,"r":12,"style":"cut artpiece","color":null,"z":15},{"id":"s5_16","src":"line","x":61,"y":432,"w":436,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":16},{"id":"s5_17","src":"line","x":61,"y":500,"w":436,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":17},{"id":"s5_18","src":"line","x":61,"y":568,"w":436,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":18},{"id":"s5_19","src":"art85","x":207,"y":624,"w":73,"h":50.87,"r":-6,"style":"cut artpiece","color":null,"z":19}]},{"blocks":[{"key":"tag6","x":57,"y":25,"w":300,"h":24,"size":14.75,"style":"micro fern","r":0},{"key":"num6","x":398,"y":24,"w":104,"h":26,"size":18,"style":"end fern","r":0},{"key":"tit6","x":55,"y":54,"w":212,"h":72,"size":46,"style":"heavy olive titletext","r":0},{"key":"entit6","x":256,"y":54,"w":245,"h":86,"size":62,"style":"script pink end","r":-5},{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"size":14.75,"style":"micro muted","r":0},{"key":"foot6","x":361,"y":671,"w":139,"h":22,"size":17,"style":"end muted","r":0},{"key":"name","x":70,"y":163,"w":113,"h":47,"size":33,"style":"heavy olive","r":0},{"key":"role","x":69,"y":210,"w":223,"h":30,"size":20,"style":"heavy","r":0},{"key":"heading0","x":61,"y":342,"w":81,"h":27,"size":19,"style":"heavy pink","r":0,"typography":{"face":"brush"}},{"key":"skills","x":152,"y":342,"w":355,"h":27,"size":19,"style":"heavy","r":0,"typography":{"face":"brush"}},{"key":"tools","x":152,"y":369,"w":355,"h":27,"size":17.5,"style":"muted","r":0},{"key":"heading1","x":61,"y":404,"w":81,"h":27,"size":19,"style":"heavy pink","r":0,"typography":{"face":"brush"}},{"key":"data","x":152,"y":404,"w":355,"h":27,"size":19,"style":"heavy","r":0,"typography":{"face":"brush"}},{"key":"analytics","x":152,"y":431,"w":355,"h":27,"size":17.5,"style":"muted","r":0},{"key":"heading2","x":61,"y":466,"w":81,"h":27,"size":19,"style":"heavy pink","r":0,"typography":{"face":"brush"}},{"key":"ai1","x":152,"y":466,"w":355,"h":27,"size":19,"style":"heavy","r":0,"typography":{"face":"brush"}},{"key":"ai2","x":152,"y":493,"w":355,"h":27,"size":17.5,"style":"muted","r":0},{"key":"heading3","x":61,"y":528,"w":81,"h":27,"size":19,"style":"heavy pink","r":0,"typography":{"face":"brush"}},{"key":"languages","x":152,"y":528,"w":355,"h":27,"size":19,"style":"heavy","r":0,"typography":{"face":"brush"}},{"key":"ielts","x":152,"y":555,"w":355,"h":27,"size":17.5,"style":"muted","r":0}],"items":[{"id":"s6_1","src":"line","x":59,"y":660,"w":441,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":1},{"id":"s6_2","src":"fleur","x":265,"y":668,"w":29,"h":29,"r":-7,"style":"ink","color":null,"z":2},{"id":"s6_3","src":"swatch","x":54,"y":157,"w":270,"h":156,"r":-2,"style":"note grid","color":"#f6efdf","z":3},{"id":"s6_4","src":"art59","x":301,"y":156,"w":195,"h":156.18,"r":5,"style":"cut artpiece","color":null,"z":4},{"id":"s6_5","src":"profile","x":348,"y":141,"w":115,"h":147,"r":6,"style":"card portrait","color":null,"z":5},{"id":"s6_6","src":"art136","x":420,"y":244,"w":74,"h":66.31,"r":8,"style":"cut artpiece","color":null,"z":6},{"id":"s6_7","src":"art17","x":268,"y":172,"w":85,"h":139.86,"r":-21,"style":"cut artpiece","color":null,"z":7},{"id":"s6_8","src":"art11","x":350,"y":129,"w":112,"h":32.67,"r":0,"style":"cut washipaper","color":null,"z":8},{"id":"s6_9","src":"art118","x":199,"y":170,"w":28,"h":33.29,"r":11,"style":"cut artpiece","color":null,"z":9},{"id":"s6_10","src":"art109","x":21,"y":282,"w":43,"h":43.85,"r":10,"style":"cut artpiece","color":null,"z":10},{"id":"s6_11","src":"line","x":63,"y":329,"w":433,"h":1,"r":0,"style":"flat","color":"#ab9c7d86","z":11},{"id":"s6_12","src":"art112","x":391,"y":522,"w":113,"h":147.35,"r":25,"style":"cut artpiece","color":null,"z":12},{"id":"s6_13","src":"art23","x":377,"y":559,"w":121,"h":95.19,"r":6,"style":"cut artpiece","color":null,"z":13},{"id":"s6_14","src":"art94","x":347,"y":604,"w":44,"h":44.35,"r":0,"style":"cut artpiece","color":null,"z":14},{"id":"s6_15","src":"art85","x":276,"y":587,"w":79,"h":55.05,"r":4,"style":"cut artpiece","color":null,"z":15}]},{"items":[{"id":"s7_1","src":"line","x":58,"y":660,"w":440,"h":1,"r":0,"style":"flat","z":1,"color":"#96805f6b"},{"id":"s7_2","src":"fleur","x":265,"y":667,"w":29,"h":29,"r":-7,"style":"ink","z":2,"color":null},{"id":"s7_3","src":"gingham","x":153,"y":134,"w":345,"h":453,"r":6,"style":"cut backdrop","z":3,"color":null},{"id":"s7_4","src":"art42","x":40,"y":212,"w":198,"h":284.01,"r":-11,"style":"cut artpiece","z":4,"color":null},{"id":"s7_5","src":"winter","x":61,"y":146,"w":210,"h":257,"r":-7,"style":"frame keepsake","z":5,"color":null,"captions":[{"key":"winterNote","x":0.04285714285714286,"y":0.8521400778210116,"w":0.719047619047619,"h":0.13618677042801555,"r":0,"size":0.10476190476190476,"style":"middle hand wine"}]},{"id":"s7_6","src":"art10","x":112,"y":129,"w":114,"h":34.48,"r":-14,"style":"cut washipaper","z":6,"color":null},{"id":"s7_7","src":"art112","x":359,"y":111,"w":150,"h":195.59,"r":26,"style":"cut artpiece","z":7,"color":null},{"id":"s7_8","src":"art85","x":365,"y":143,"w":119,"h":82.93,"r":11,"style":"cut artpiece","z":8,"color":null},{"id":"s7_9","src":"plaid","x":59,"y":395,"w":171,"h":199,"r":7,"style":"frame keepsake","z":9,"color":null,"captions":[{"key":"checks","x":0.029239766081871343,"y":0.8190954773869347,"w":0.9298245614035088,"h":0.16080402010050251,"r":0,"size":0.1111111111111111,"style":"middle brush roseink"}]},{"id":"s7_10","src":"art9","x":24,"y":390,"w":82,"h":47.43,"r":-14,"style":"cut washipaper","z":10,"color":null},{"id":"s7_11","src":"dress","x":213,"y":159,"w":276,"h":466.17,"r":1.3,"style":"cut artpiece wardrobe","z":11,"color":null,"slot":"outfit"},{"id":"s7_12","src":"art97","x":431,"y":460,"w":73,"h":79.81,"r":7,"style":"cut artpiece","z":12,"color":null},{"id":"s7_13","src":"art109","x":37,"y":321,"w":58,"h":59.15,"r":-14,"style":"cut artpiece","z":13,"color":null},{"id":"s7_14","src":"art117","x":446,"y":221,"w":63,"h":58.71,"r":25,"style":"cut artpiece","z":14,"color":null},{"id":"s7_15","src":"art13","x":-29,"y":545,"w":114,"h":112.51,"r":-14,"style":"cut artpiece","z":15,"color":null},{"id":"s7_16","src":"swatch","x":174,"y":575,"w":161,"h":68,"r":-5,"style":"note palette","z":16,"color":"#fcf6e9","captions":[{"key":"paletteTitle","x":0.006211180124223602,"y":0.5588235294117647,"w":0.9875776397515528,"h":0.39705882352941174,"r":0,"size":0.11180124223602485,"style":"middle hand wine"}]},{"id":"s7_19","src":"heart","x":348,"y":600,"w":39,"h":35,"r":-12,"style":"blush","z":19,"color":null},{"id":"s7_20","src":"art94","x":493,"y":554,"w":52,"h":52.41,"r":15,"style":"cut artpiece","z":20,"color":null}],"blocks":[{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"r":0,"size":14.75,"style":"micro muted"},{"key":"foot7","x":361,"y":671,"w":139,"h":22,"r":0,"size":17,"style":"end muted"},{"key":"tag7","x":57,"y":25,"w":209,"h":24,"r":0,"size":14.75,"style":"micro fern"},{"key":"num7","x":393,"y":24,"w":109,"h":25,"r":0,"size":18,"style":"end fern"},{"key":"tit7","x":51,"y":49,"w":230,"h":73,"r":0,"size":43,"style":"titletext olive"},{"key":"entit7","x":258,"y":44,"w":237,"h":93,"r":-5,"size":74,"style":"script pink end"}]},{"items":[{"id":"s8_1","src":"line","x":58,"y":660,"w":440,"h":1,"r":0,"style":"flat","z":1,"color":"#96805f6b"},{"id":"s8_2","src":"fleur","x":265,"y":667,"w":29,"h":29,"r":-7,"style":"ink","z":2,"color":null},{"id":"s8_3","src":"sage","x":-52,"y":167,"w":651,"h":116,"r":-3,"style":"cut flat","z":3,"color":null},{"id":"s8_4","src":"art42","x":48,"y":136,"w":104,"h":149.18,"r":-12,"style":"cut artpiece","z":4,"color":null},{"id":"s8_5","src":"art46","x":110,"y":159,"w":126,"h":99.67,"r":8,"style":"cut artpiece","z":5,"color":null},{"id":"s8_6","src":"art76","x":370,"y":138,"w":125,"h":116.81,"r":10,"style":"cut artpiece","z":6,"color":null},{"id":"s8_7","src":"art17","x":323,"y":133,"w":89,"h":146.45,"r":-18,"style":"cut artpiece","z":7,"color":null},{"id":"s8_8","src":"art67","x":60,"y":212,"w":61,"h":55.29,"r":5,"style":"cut artpiece","z":8,"color":null},{"id":"s8_9","src":"swatch","x":174,"y":152,"w":195,"h":101,"r":-5,"style":"note grid memo","z":9,"color":"#fff8e7","captions":[{"key":"debateNote","x":0.035897435897435895,"y":0.1188118811881188,"w":0.9282051282051282,"h":0.39603960396039606,"r":0,"size":0.13333333333333333,"style":"brush wine middle"},{"key":"debateSub","x":0.02564102564102564,"y":0.504950495049505,"w":0.9487179487179487,"h":0.4158415841584158,"r":0,"size":0.11794871794871795,"style":"hand middle olive"}]},{"id":"s8_10","src":"art11","x":203.7350920914144,"y":126.46581623243019,"w":114,"h":33.25,"r":2,"style":"cut washipaper","z":501,"color":null},{"id":"s8_11","src":"art118","x":475,"y":117,"w":30,"h":35.67,"r":7,"style":"cut artpiece","z":11,"color":null},{"id":"s8_12","src":"line","x":62,"y":339,"w":433,"h":1,"r":0,"style":"flat","z":12,"color":"#96805f6b"},{"id":"s8_13","src":"line","x":62,"y":388,"w":433,"h":1,"r":0,"style":"flat","z":13,"color":"#96805f6b"},{"id":"s8_14","src":"line","x":62,"y":437,"w":433,"h":1,"r":0,"style":"flat","z":14,"color":"#96805f6b"},{"id":"s8_15","src":"line","x":62,"y":486,"w":433,"h":1,"r":0,"style":"flat","z":15,"color":"#96805f6b"},{"id":"s8_16","src":"line","x":62,"y":535,"w":433,"h":1,"r":0,"style":"flat","z":16,"color":"#96805f6b"},{"id":"s8_17","src":"line","x":62,"y":584,"w":433,"h":1,"r":0,"style":"flat","z":17,"color":"#96805f6b"},{"id":"s8_18","src":"line","x":62,"y":633,"w":433,"h":1,"r":0,"style":"flat","z":18,"color":"#96805f6b"},{"id":"s8_19","src":"art94","x":495,"y":624,"w":43,"h":43.34,"r":-3,"style":"cut artpiece","z":19,"color":null},{"id":"s8_20","src":"art109","x":19,"y":286,"w":34,"h":34.67,"r":-9,"style":"cut artpiece","z":20,"color":null}],"blocks":[{"key":"nameEn","x":59,"y":671,"w":168,"h":22,"r":0,"size":14.75,"style":"micro muted"},{"key":"foot8","x":361,"y":671,"w":139,"h":22,"r":0,"size":17,"style":"end muted"},{"key":"tag8","x":57,"y":25,"w":275,"h":24,"r":0,"size":14.75,"style":"micro fern"},{"key":"num8","x":393,"y":24,"w":109,"h":25,"r":0,"size":18,"style":"end fern"},{"key":"tit8","x":57,"y":53,"w":210,"h":74,"r":0,"size":50,"style":"titletext olive"},{"key":"entit8","x":264,"y":47,"w":224,"h":94,"r":-5,"size":75,"style":"script pink end"},{"key":"event1","x":62,"y":296.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize1","x":354,"y":296.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event2","x":62,"y":345.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize2","x":354,"y":345.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event3","x":62,"y":394.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize3","x":354,"y":394.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event4","x":62,"y":443.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize4","x":354,"y":443.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event5","x":62,"y":492.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize5","x":354,"y":492.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event6","x":62,"y":541.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize6","x":354,"y":541.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"},{"key":"event7","x":62,"y":590.5,"w":290,"h":40,"r":0,"size":22,"style":"listInk"},{"key":"prize7","x":354,"y":590.5,"w":144,"h":40,"r":0,"size":22,"style":"listInk wine end"}]}],"assets":{"art10":"./assets/art10.webp","art101":"./assets/art101.webp","art106":"./assets/art106.webp","art109":"./assets/art109.webp","art11":"./assets/art11.webp","art112":"./assets/art112.webp","art117":"./assets/art117.webp","art118":"./assets/art118.webp","art127":"./assets/art127.webp","art13":"./assets/art13.webp","art136":"./assets/art136.webp","art14":"./assets/art14.webp","art17":"./assets/art17.webp","art21":"./assets/art21.webp","art23":"./assets/art23.webp","art29":"./assets/art29.webp","art32":"./assets/art32.webp","art34":"./assets/art34.webp","art40":"./assets/art40.webp","art42":"./assets/art42.webp","art43":"./assets/art43.webp","art46":"./assets/art46.webp","art49":"./assets/art49.webp","art5":"./assets/art5.webp","art56":"./assets/art56.webp","art58":"./assets/art58.webp","art59":"./assets/art59.webp","art6":"./assets/art6.webp","art60":"./assets/art60.webp","art62":"./assets/art62.webp","art64":"./assets/art64.webp","art67":"./assets/art67.webp","art69":"./assets/art69.webp","art74":"./assets/art74.webp","art75":"./assets/art75.webp","art76":"./assets/art76.webp","art79":"./assets/art79.webp","art8":"./assets/art8.webp","art85":"./assets/art85.webp","art88":"./assets/art88.webp","art9":"./assets/art9.webp","art90":"./assets/art90.webp","art91":"./assets/art91.webp","art94":"./assets/art94.webp","art95":"./assets/art95.webp","art97":"./assets/art97.webp","art98":"./assets/art98.webp","botanical":"./assets/botanical.webp","bouquet":"./assets/bouquet.webp","bowKnot":"./assets/bowknot.webp","bowLeft":"./assets/bowleft.webp","bowLong":"./assets/bowlong.webp","bowRight":"./assets/bowright.webp","bowShort":"./assets/bowshort.webp","cup":"./assets/cup.webp","develop":"./assets/develop.webp","draw":"./assets/draw.webp","dress":"./assets/dress.webp","emulsion":"./assets/emulsion.webp","gingham":"./assets/gingham.webp","hill":"./assets/hill.webp","lace":"./assets/lace.webp","leaf":"./assets/leaf.webp","leather":"./assets/leather.webp","library":"./assets/library.webp","lily":"./assets/lily.webp","meadow":"./assets/meadow.webp","petal":"./assets/petal.webp","plaid":"./assets/plaid.webp","profile":"./assets/profile.png","qqCode":"./assets/qqcode.webp","rag":"./assets/rag.webp","resumePDF":"./resume.pdf","ridge":"./assets/ridge.webp","rose":"./assets/rose.webp","sage":"./assets/sage.webp","sakura":"./assets/sakura.webp","stock":"./assets/stock.webp","strip":"./assets/strip.webp","studio":"./assets/studio.webp","wechatCode":"./assets/wechatcode.webp","winter":"./assets/winter.webp","wood":"./assets/wood.webp"},"credits":"lily.webp — Pink star lily, Samwb123, https://commons.wikimedia.org/wiki/File:Pink_star_lily.jpg (public domain). Background removed, color-adjusted.\nflower.webp — Beautiful Pink Oriental Lily (2) by Geoff McKay, https://commons.wikimedia.org/wiki/File:Beautiful_Pink_Oriental_Lily_(2)_(50095872271).jpg , CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ , background removed and colors adjusted.\n\nUnsplash License • https://unsplash.com/license\nsakura — https://images.unsplash.com/photo-1462275646964-a0e3386b89fa\nmeadow — https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07\nhill — https://images.unsplash.com/photo-1501854140801-50d01698950b\nprofile — 李瑷彤简历照片，背景已调色。\nridge — https://images.unsplash.com/photo-1500534314209-a25ddb2bd429\ncam — https://images.unsplash.com/photo-1510127034890-ba27508e9f1c\nlibrary — https://images.unsplash.com/photo-1498243691581-b145c3f54a5a\nstudio — https://images.unsplash.com/photo-1497215728101-856f4ea42174\nocean — https://images.unsplash.com/photo-1500375592092-40eb2168fd21\ndraw — https://images.unsplash.com/photo-1456324504439-367cee3b3c32\n\n百合相纸、花材、和纸胶带、物件贴纸及纸张纹理由网站作者提供。木桌根据封面参考图制作。棉线花边与书签为本页重新绘制。花园、格纹与冬日照片由李瑷彤提供。\n\n蝴蝶结由五层缎带组合，简历和二维码由李瑷彤提供。\n字体采用 Long Cang、La Belle Aurore、Pinyon Script、马善政和霞鹜文楷。许可随 HTML 内嵌。"}</script>
+<main id="scene">
+  <div id="props" aria-hidden="true"></div>
+  <div id="desk"><div id="book">
+    <div id="bed"><div class="skin"></div><div class="edges"></div></div>
+    <div id="leftskin" class="leftskin" hidden=""></div>
+    <nav id="tabs" aria-label="分区页签"></nav>
+    <div id="stack"></div><div id="rings" class="closed" aria-hidden="true"></div>
+    <div class="busyguard"></div>
+  </div></div>
+</main>
+<div id="ui"></div>
+<dialog id="modal"></dialog>
+<script>
+/*
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/*
+Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/*
+Copyright 2018 The Long Cang Project Authors (https://github.com/googlefonts/longcang)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/*
+Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+const vector=(v,paths,styles='')=>'<svg viewBox="0 0 '+v+'" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '+styles+'>'+paths+'</svg>';
+const line=(d,w=1.6)=>'<path d="'+d+'" stroke-width="'+w+'"/>';
+const icon=name=>vector('24 24',line({"close": "M5 5l14 14m-14 0L19 5", "prev": "M20 12H4m7-7-7 7 7 7", "next": "M4 12h16m-7-7 7 7-7 7", "home": "M2.5 4c3-1.4 7.1-.6 9.5 1.2C14.3 3.4 18.5 2.6 21.5 4v15c-3-1.4-7.2-.6-9.5 1.2-2.4-1.8-6.5-2.6-9.5-1.2zM12 5.2v15", "ok": "M4 12l5 5L20 6", "left": "M15 5l-7 7 7 7", "right": "M9 5l7 7-7 7", "text": "M4 7V4h16v3M12 4v16m-4 0h8", "info": "M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 11v5m0-9v.5"}[name]));
+const fleur=vector('60 60',line('M30 31C21 30 9 26 6 30 8 23 14 19 24 22 17 20 17 9 10 5 21 5 28 11 31 22 32 12 41 13 42 5 47 12 44 21 39 25 45 21 53 24 58 20 55 31 46 36 36 33 42 37 45 42 45 52 43 48 30 51 30 34 28 47 14 44 13 54 9 42 18 33 30 31ZM31 31C21 22 22 14 16 11M32 30C41 26 48 30 53 26M30 31Q25 32 17 43M31 32Q39 39 40 45M32 29Q39 20 40 15M30 31C25 24 16 25 13 27M31 30Q31 22 21 16M31 30Q30 19 36 13M31 30Q35 23 45 22M31 30Q27 21 16 22',1.8)+'<g fill="currentColor"><ellipse cx="22" cy="16" rx="1" ry="2"/><ellipse cx="36" cy="13" rx="1" ry="2"/><ellipse cx="45" cy="22" rx="2" ry="1"/><ellipse cx="16" cy="22" rx="2" ry="1"/></g>');
+const spark=vector('100 100','<path fill="currentColor" stroke="none" d="M37 0Q39 49 75 54 38 55 37 100 33 58 0 54 34 50 37 0M80 0Q81 22 100 25 81 27 80 50 78 28 62 25 79 21 80 0"/>');
+const tinyHeart=vector('65 56',line('M26 51C21 44 -8 19 6 7 19 -3 26 20 27 22 35 6 59 -6 61 10 62 21 37 42 26 51ZM12 25Q15 34 26 46',2.4));
+const curl=vector('100 70',line('M3 63C37 65 62 30 40 31 20 32 57 80 88 9M76 17Q87 12 89 6L91 21',2.1));
+const clip=vector('42 112',`<defs><linearGradient id="pin" x1="0" x2="1" y1="0" y2=".1"><stop stop-color="#655846"/><stop offset=".08" stop-color="#d8cca9"/><stop offset=".18" stop-color="#fff"/><stop offset=".33" stop-color="#514b3c"/><stop offset=".59" stop-color="#f8f2cd"/><stop offset=".71" stop-color="#999786"/><stop offset=".9" stop-color="#fffde8"/><stop offset="1" stop-color="#635e4e"/></linearGradient></defs>
+<path id="wire" d="M5 73V19a15 15 0 0 1 30 0v74a11.5 11.5 0 0 1-23 0V35a8 8 0 0 1 16 0v43" stroke="#484636" stroke-width="5"/><use href="#wire" stroke-width="3"/><path d="M5 73V19a15 15 0 0 1 30 0v74a11.5 11.5 0 0 1-23 0V35a8 8 0 0 1 16 0v43" stroke="url(#pin)" stroke-width="4"/><path d="M4.6 72V19a15 15 0 0 1 30 0v74a11.5 11.5 0 0 1-23 0V35a8 8 0 0 1 16 0v43" stroke="#fff9" stroke-width="1.3"/>`);
+const stamp=vector('200 140',`<defs><path id="circle" d="M11,70a58,58 0 1 1 116,0a58,58 0 1 1 -116,0"/></defs>
+<circle cx="69" cy="70" r="67" stroke-width="2"/><circle cx="69" cy="70" r="64"/><circle cx="69" cy="70" r="42" stroke-width="1.8"/>
+<text font-family="Journal,Hand,cursive" font-size="13" fill="currentColor" stroke="none" letter-spacing="3.3"><textPath href="#circle" startOffset="6%" dy="10">LILY POST   ✦   HANGZHOU   ✦   LILY POST   ✦</textPath></text>
+<g transform="translate(36 36) scale(1.09)">${fleur.slice(fleur.indexOf('>')+1,-6)}</g>
+<g stroke-width="2">${[0,11,22,33].map(t=>'<path transform="translate(0 '+t+')" d="M110 57c27 11 49 -20 85 -5"/>').join('')}</g>`);
+const star=vector('100 100','<path fill="currentColor" stroke="none" d="M52 0L63 37 100 38 70 60 80 97 50 75 17 96 30 59 0 36 39 37Z"/>');
+const vine=vector('140 95',line('M9 90Q70 45 128 11M31 73Q20 51 24 39C48 50 38 62 31 73M54 57Q45 27 61 16Q69 43 54 57M83 40Q85 12 95 5Q100 30 83 40M100 28Q119 1 138 4Q124 23 100 28M88 38Q114 28 125 43Q94 52 88 38M63 52Q85 48 104 66Q79 67 63 52M37 72Q55 64 77 82Q58 88 37 72',2));
+const loop=vector('220 80',line('M184 12C144 0 14 18 5 49 -5 82 204 75 215 36 224 7 85 1 31 32',2.4));
+const motif={clip,stamp,spark,star,vine,heart:tinyHeart,loop,fleur};
+
+'use strict';
+(()=>{
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const el=(tag,cls)=>{let e=document.createElement(tag);e.className=cls||'';return e};
+const model=JSON.parse($('#data').textContent),{pages,texts,assets}=model;
+Object.freeze(texts);Object.freeze(assets);
+const scene=$('#scene'),book=$('#book'),stack=$('#stack'),tabs=$('#tabs'),ui=$('#ui'),rings=$('#rings'),leftskin=$('#leftskin'),dialog=$('#modal');
+const labels=['封面','关于我','教育','实习','项目','竞赛','简历','日常','辩论'];
+const pageTotal=pages.length-1;
+const clamp=(a,b,c)=>Math.min(c,Math.max(a,b)),css=(e,m)=>Object.assign(e.style,m);
+const W=560,H=730;
+const movePref=matchMedia('(prefers-reduced-motion: reduce)');
+let current=0,single=false,drag=null,mode='idle',swipe=null,resizeFrame=0,busyUntil=0;
+const txt=v=>String(v??'');
+const attr=s=>txt(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pool=[];
+const source=k=>assets[k]||'';
+const im=k=>'<img alt="" draggable="false" src="'+source(k)+'">';
+function startPrint(){
+ const intro=el('section');intro.id='intro';
+ intro.setAttribute('aria-label','百合相纸显影');
+ intro.innerHTML='<div class="printstage"><div class="instant"><div class="exposure">'+im('develop')+'</div><span class="penname"></span></div><div class="meter" role="progressbar" aria-label="加载手账" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>0%</span></div></div><button class="skip" type="button">跳过'+icon('right')+'</button>';
+ $('.penname',intro).textContent=(texts.nameEn.trim()||'Aitong Li').replace(/\b(\w)(\w*)/g,(_,a,b)=>a.toUpperCase()+b.toLowerCase());
+ document.body.append(intro);
+ scene.inert=ui.inert=true;mode='intro';
+ const photo=$('.exposure img',intro),meter=$('.meter',intro),percent=$('span',meter);
+ const prepared=['wood','leather','rag','stock','lace','botanical','emulsion'];
+ const bind=k=>document.body.style.setProperty('--'+k,'url("'+source(k)+'")');
+ prepared.forEach(bind);
+ const assetsToDecode=[...new Set([...bowPieces.map(name=>'bow'+name),'strip','art32','bouquet','cup','petal','leaf','lily','meadow','art11','art13','art85',...prepared,...pages.flatMap(p=>p.items.filter(i=>assets[i.src]).map(i=>i.src))])];
+ const duration=movePref.matches?120:2470;
+ let finished=0,clock,frame=0,delay=0,closing=false,latest=-1,ready=false;
+ const total=assetsToDecode.length+2;
+ function expose(p){
+   const smooth=p*p*(3-2*p);
+   photo.style.opacity=Math.min(1,smooth*1.17);
+   photo.style.filter='blur('+((1-p)**3*6).toFixed(2)+'px) grayscale('+((1-p)**1.5).toFixed(3)+') sepia('+((1-p)*.42).toFixed(3)+') brightness('+(1+(1-p)**2*.41).toFixed(3)+') contrast('+(.43+smooth*.57).toFixed(3)+')';
+   const t=Math.floor(p*100);
+   if(t!==latest){percent.textContent=t+'%';meter.setAttribute('aria-valuenow',t);latest=t}
+ }
+ function end(){
+   if(closing)return;
+   closing=true;clearTimeout(delay);cancelAnimationFrame(frame);
+   expose(1);
+   if(!ready)mount();
+   scene.inert=ui.inert=false;mode='idle';
+   intro.classList.add('dismiss');intro.inert=true;
+   if(!movePref.matches&&scene.animate){
+     scene.animate([{opacity:.88},{opacity:1}],{duration:650,easing:'ease-out'});
+     $('#desk').animate([{transform:'translateY(14px) scale(.976)'},{transform:'translateY(0) scale(1)'}],{duration:770,easing:'cubic-bezier(.15,.56,.27,1)'});
+   }
+   setTimeout(()=>{intro.remove();pool.length=0},movePref.matches?0:760);
+   document.removeEventListener('keydown',early,true)
+ }
+ function early(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();end()}}
+ function tick(now){
+   if(closing)return;
+   if(clock===undefined)clock=now;
+   const elapsed=now-clock;
+   const loaded=finished/total;
+   const progress=Math.min(1,elapsed/duration,.05+loaded*.95);
+   expose(progress);
+   if((progress>=.99999&&ready)||elapsed>6900){
+     expose(1);delay=setTimeout(end,movePref.matches?0:330);return
+   }
+   frame=requestAnimationFrame(tick)
+ }
+ function mount(){
+   if(ready)return;
+   build();render();ready=true;
+   Promise.allSettled(['Journal','Hand','Pinyon','Brush','Wen'].map(name=>document.fonts.load('24px '+name,'生活与爱好 Aitong'))).then(()=>document.fonts.ready).then(()=>{if(!drag&&mode!=='motion')fit();finished++})
+ }
+ const increment=()=>{finished++};
+ function waitPic(img){
+   if(img.decode)return img.decode().then(increment,increment);
+   if(img.complete)return increment();
+   img.onload=img.onerror=increment
+ }
+ $('.skip',intro).onclick=end;
+ document.addEventListener('keydown',early,true);
+ waitPic(photo);frame=requestAnimationFrame(tick);
+ requestAnimationFrame(()=>{
+   if(!ready)mount();
+   for(const k of assetsToDecode){
+    const pic=new Image();pic.src=source(k);pool.push(pic);waitPic(pic)
+   }
+ });
+}
+
+const btn=(a,ic,label='',title=label,cls='')=>'<button type="button" class="'+cls+'" data-do="'+a+'" aria-label="'+title+'" title="'+title+'">'+(ic?icon(ic):'')+(label?'<span>'+label+'</span>':'')+'</button>';
+function build(){
+ $('#props').innerHTML=`<div class="object tea">${im('cup')}</div>
+ <div class="object memory grain">${im('develop')}<p>In bloom</p><div class="mask">${im('art11')}</div></div>
+ <div class="object loose"><div class="greenery">${im('leaf')}</div><div class="greenery b">${im('leaf')}</div>${im('lily')}</div>
+ <div class="object fall a">${im('petal')}</div><div class="object fall b">${im('petal')}</div><div class="object fall c">${im('petal')}</div>
+ <div class="object deskblossom">${im("art13")}</div><div class="object bowdesk">${im("art85")}</div><div class="object memclip">${clip}</div>
+ <div class="object pen"><i class="body"></i><i class="cap"></i><i class="metal capend"></i><i class="metal stripe"></i><i class="metal tip"></i><i class="metal shine"></i></div>`;
+ rings.innerHTML=[11.5,23,34.5,65.5,77,88.5].map(i=>'<i style="top:'+i+'%"></i>').join('');
+ tabs.innerHTML=labels.slice(2).map((v,i)=>btn('to'+(i+2),'',v,v,'tab')).join('');
+ ui.innerHTML=`<div class="head"><button class="brand" data-do="home" aria-label="回到封面">${fleur}<span id="brandName"></span></button>
+</div>
+ <button id="help" data-do="help" aria-label="使用说明">${icon('info')}<span>使用说明</span></button>
+ <div id="start">${icon('home')}<span>${strapHint}</span>${curl}</div>
+ <div id="nav" class="nav" hidden>${btn('prev','prev','','上一页')}<label id="position" aria-live="polite"></label>${btn('next','next','','下一页')}</div>
+ <button id="shut" data-do="home" class="pill" aria-label="合上手账">${icon('home')}<span>合上手账</span></button>
+`;
+}
+function box(e,v){
+ css(e,{left:v.x+'px',top:v.y+'px',width:v.w+'px',height:v.h+'px'});
+ e.style.setProperty('--r',v.r+'deg');
+}
+function art(i){
+ const e=el('div','scrap '+i.style);
+ box(e,i);e.style.zIndex=i.z;e.dataset.id=i.id;
+ if(i.color)e.style.backgroundColor=i.color;
+ if(i.src==='matcha')e.style.background='linear-gradient(#98a77c,#98a77c) 50% 13% / 89% 66% no-repeat,#fffcf4';
+ if(assets[i.src])e.innerHTML=im(i.src);
+ else if(motif[i.src])e.innerHTML=motif[i.src];
+ if(i.src==='line')e.style.pointerEvents='none';
+ return e
+}
+function page(n,west=false){
+ const e=el('section','paper'+(west?' west':'')+(n===0?' cover':''));
+ e.dataset.page=n;e.setAttribute('aria-label',labels[n]);
+ const p=pages[n];
+ if(!n){
+   const decor=el('div','coverdecor');
+   decor.innerHTML='<div class="lace">'+im('lace')+'</div><div class="edgetrim">'+im('lace')+'</div><div class="coverpage"></div><div class="hide"></div>';
+   e.append(decor,makeStrap(),makeBow())
+ }
+ for(const item of p.items)e.append(art(item));
+ for(const b of [...p.blocks,...p.items.flatMap(v=>(v.captions||[]).map(b=>({...b,parent:v})))]){
+   const t=el('div','block '+b.style),span=el('span');
+   t.dataset.key=b.key;t.style.fontSize=b.size+'px';box(t,b);if(b.r)t.style.transform='rotate('+b.r+'deg)';
+   span.textContent=texts[b.key];
+   if(!span.textContent)t.classList.add('blank');
+   t.append(span);
+   if(b.parent){
+    const i=b.parent;
+    box(t,{x:b.x*i.w,y:b.y*i.h,w:b.w*i.w,h:b.h*i.h,r:0});
+    t.style.fontSize=b.size*i.w+'px';t.style.transform='none';
+    e.querySelector('[data-id="'+i.id+'"]').append(t)
+   }else e.append(t);
+   const boost=single&&b.style.includes('copy')?1.13:1;
+   const unit=b.parent?b.parent.w:1;
+   paintType(t,b.typography);
+   t.dataset.size=(b.typography?.size||b.size)*unit*boost;
+ }
+ if(n===6)attachResume(e);
+ e.append(el('div','cotton'),el('div','fold'));
+ return e;
+}
+function fit(root=stack){
+ const list=root.matches('.block')?[root]:$$('.block',root);
+ list.forEach(e=>{e.firstChild.style.maxHeight='none';e.style.fontSize=e.dataset.size+'px'});
+ for(let i=0;i<8;i++){
+  const changes=[];
+  for(const e of list){
+   const span=e.firstChild;const w=e.clientWidth,h=e.clientHeight;
+   if(!w||!h)continue;
+   if(span.offsetHeight>h+1||span.scrollWidth>w+1){
+    const scale=Math.min(.945,Math.sqrt(h/span.offsetHeight),w/span.scrollWidth);
+    changes.push([e,(parseFloat(e.style.fontSize)*scale).toFixed(2)+'px']);
+   }
+  }
+  if(!changes.length)break;
+  changes.forEach(([e,v])=>e.style.fontSize=v)
+ }
+}
+function dims(){
+ const w=scene.clientWidth,h=scene.clientHeight,land=h<=550&&w>h;
+ const top=land?45:Math.max(58,$('#ui .head').getBoundingClientRect().bottom+12);
+ const bottom=land?46:Math.max(69,h-$('#help').getBoundingClientRect().top+15);
+ const available=Math.max(h-top-bottom,180);
+ const mobile=w<735||land||w/(available||1)<1.47;
+ const small=w<701;
+ const center=(h+top-bottom)*.5;
+ const cover=Math.min((w-(small?10:70))/(W+72),Math.min(available-(land?2:5),h*(land?.77:.80))/(H+(land?95:96)));
+ const inside=Math.min((w-(small?11:60))/(W*(mobile?1:2)+(mobile?83:91)),(available-6)/(H+21),1.43);
+ return {w,h,center,mobile,cover:Math.min(cover,1.35),inside,land}
+}
+function pose(n,d=dims()){
+ const open=!!n,s=open?d.inside:d.cover;
+ const rot=open?0:(d.mobile?-2.1:-3.2);
+ const dx=(open&&!d.mobile?0:W*.5);
+ const tip=open?14:(d.mobile?3:2);
+ const x=-s*(dx+tip),y=d.center-d.h*.5-s*H*.5+(open?-1:d.land?1:8);
+ return 'translate3d('+x+'px,'+y+'px,0) scale('+s+') translate('+dx+'px,365px) rotate('+rot+'deg) translate('+(-dx)+'px,-365px)';
+}
+function group(n){return n?(single?[n]:[n%2?n:n-1,n%2?n+1:n]):[0]}
+function syncUI(){
+ const g=group(current),first=g[0],last=g[g.length-1];
+ scene.classList.toggle('open',!!current);rings.classList.toggle('closed',!current||single);
+ tabs.querySelectorAll('button').forEach((b,i)=>g.includes(i+2)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#start').hidden=!!current;
+ $('#shut').hidden=!current;$('#nav').hidden=!current;
+ $('#nav [data-do=next]').disabled=last>=pageTotal;$('#nav [data-do=prev]').disabled=!current;
+ $('#position').innerHTML=(current?(g.map(i=>labels[i]).join(' · ')):'封面')+'<em>'+(current?(single?current:Math.ceil(current/2)):0)+' / '+(single?pageTotal:Math.ceil(pageTotal/2))+'</em>';
+ if(single&&current){
+   const b=el('button','read');b.dataset.do='read';b.title='大字阅读';b.setAttribute('aria-label','大字阅读');
+   b.innerHTML='<span>'+labels[current]+'</span><em>'+current+' / '+pageTotal+'</em>'+icon('text');$('#position').replaceChildren(b);
+ }
+ $('#brandName').textContent=(texts.nameEn.trim()||'Lily').slice(0,16).replace(/\b(\w)(\w*)/g,(_,a,b)=>a.toUpperCase()+b.toLowerCase())+'’s Journal';
+ document.title=(texts.name||'百合')+' · '+texts.cover;
+}
+function render(reuse=false){
+ scene.scrollTop=0;scene.scrollLeft=0;
+ const d=dims();reuse=reuse&&single===d.mobile;single=d.mobile;book.style.transform=pose(current,d);
+ leftskin.hidden=single||!current;
+ if(returning){cancelAnimationFrame(returning.frame);returning=null}
+ if(!reuse){
+  const g=group(current);stack.replaceChildren(...g.map((n,i)=>page(n,g.length===2&&!i)));
+  fit()
+ }
+ syncUI();book.classList.add('ready');
+ const gap=(d.h-(current?d.inside:d.cover)*H)*.5;
+ const near=d.mobile&&gap>136;
+ $('#start').style.bottom=near?Math.max(10,gap-126)+'px':'';
+ $('#nav').style.bottom=near?(gap-89)+'px':'';
+
+}
+function lock(flag){
+ mode=flag?'motion':'idle';ui.classList.toggle('frozen',flag);book.classList.toggle('busy',flag);
+ book.classList.toggle('inflight',flag);
+ if(!flag)busyUntil=performance.now()+45;
+}
+function motion(node,frames,time,delay=0,ease='cubic-bezier(.36,.02,.22,1)'){
+ const a=node.animate(frames,{duration:time,delay,easing:ease,fill:'both'});effects.push(a);return a;
+}
+// For the cover, use the actual pages as independent faces. The leather is
+// narrower than the open sheets. Tuck the paper behind it before it lands.
+// Give the browser a paint before moving textured faces. During that paint
+// the destination lies underneath the source and cannot receive input.
+function primeCover(opening){
+ book.classList.toggle('staging',!opening);
+ scene.classList.toggle('open',opening);
+ let pass=0;
+ const prepare=()=>{
+  if(!priming)return;
+  if(++pass<(opening?3:4)){priming.frame=requestAnimationFrame(prepare);return}
+  priming=null;
+  book.classList.remove('staging');
+  for(const anim of effects)anim.play()
+ };
+ for(const anim of effects)anim.pause();
+ priming={frame:requestAnimationFrame(prepare)}
+}
+let priming=null;
+function finishTurns(){
+ if(priming){cancelAnimationFrame(priming.frame);priming=null}
+ effects.forEach(a=>a.finish())
+}
+function turnCover(opening,spread,d){
+ const time=single?565:710,flow=opening?'normal':'reverse';
+ const travel=(node,keys)=>{
+  const a=node.animate(keys,{duration:time,direction:flow,fill:'both',easing:opening?'cubic-bezier(.38,.04,.28,1)':'cubic-bezier(.68,0,.61,.98)'});
+  effects.push(a)
+ };
+ const under=$('#bed'),cover=opening?$('.cover',stack):page(0);
+ const leaves=opening?spread.map((n,i)=>page(n,!single&&i===0)):Array.from(stack.children);
+ const right=leaves.at(-1),left=single?null:leaves[0];
+ book.classList.add('coverFlip');
+ if(opening)stack.prepend(...leaves);
+ else stack.append(cover);
+ // Only fit newly introduced text. The existing pages retain their exact metrics.
+ if(opening)fit();else fit(cover);
+ cover.classList.add('lid');
+ right.classList.add('underleaf');
+ if(left)left.classList.add('innerlid');
+ leftskin.hidden=single;
+ rings.classList.toggle('closed',single);
+
+ const flat=pose(0,d),wide=pose(1,d);
+ travel(book,[{transform:flat},{transform:wide}]);
+ const tilt=single?94:180;
+ const angleAtHalf=90/tilt;
+ // Limit each face to its visible half of the rotation. No flat white
+ // placeholder is mounted behind the cover in the single-page view.
+ travel(cover,[{transform:'rotateY(0deg)',opacity:1},
+  {transform:'rotateY(-89.95deg)',opacity:1,offset:angleAtHalf-.001},
+  {transform:'rotateY(-90deg)',opacity:0,offset:angleAtHalf},
+  {transform:'rotateY(-'+tilt+'deg)',opacity:0}]);
+ travel($('.fold',cover),[{opacity:0},{opacity:.46,offset:.68*angleAtHalf},{opacity:0,offset:angleAtHalf},{opacity:0}]);
+ const short=single?1.4:1;
+ // The right leaf and its backing share the same safe inset. Neither is
+ // visible during the final settling frames, even on a cancelled animation.
+ const tuck=[
+  {transform:'translateX(-28px) scale(.70,.94)',opacity:0},
+  {transform:'translateX(-28px) scale(.70,.94)',opacity:0,offset:.125*short},
+  {transform:'translateX(-28px) scale(.70,.94)',opacity:1,offset:.19*short},
+  {transform:'translateX(-27px) scale(.706,.94)',opacity:1,offset:.205*short},
+  {transform:'translateX(-12px) scale(.91,.99)',opacity:1,offset:.315*short},
+  {transform:'translateX(0px) scale(1,1)',opacity:1,offset:.42*short},
+  {transform:'translateX(0px) scale(1,1)',opacity:1}
+ ];
+ travel(under,tuck);travel(right,tuck);
+ travel(tabs,[{opacity:0,transform:'translateX(-54px)'},{opacity:0,transform:'translateX(-54px)',offset:.30*short},
+  {opacity:1,transform:'translateX(0px)',offset:.71*short-.035},{opacity:1,transform:'translateX(0px)'}]);
+ travel(rings,[{opacity:0},{opacity:0,offset:single ? .55 : .48},{opacity:1,offset:single ? .91 : .74},{opacity:1}]);
+ if(left){
+  travel(left,[{transform:'rotateY(180deg)',opacity:0},
+   {transform:'rotateY(90deg)',opacity:0,offset:.5},
+   {transform:'rotateY(89.95deg)',opacity:1,offset:.501},
+   {transform:'rotateY(0deg)',opacity:1}]);
+  travel($('.fold',left),[{opacity:0},{opacity:0,offset:.5},{opacity:.5,offset:.59},{opacity:0}]);
+  // The original leftskin spans both halves. At half width it ends at
+  // the spine, so its pale edges never enter the closed half of the turn.
+  travel(leftskin,[{transform:'scaleX(.496)',opacity:0},{transform:'scaleX(.496)',opacity:0,offset:.50},
+   {transform:'scaleX(.60)',opacity:1,offset:.58},{transform:'scaleX(.92)',opacity:1,offset:.81},
+   {transform:'scaleX(1)',opacity:1}])
+ }
+ const state={cover,leaves};
+ primeCover(opening);
+ return state
+}
+function settleCover(state,n){
+ const {cover,leaves}=state;
+ // Commit the destination under the still-filled animations. Detach the
+ // disappearing faces before clearing animations, all in one JS task.
+ if(n){
+  cover.remove();
+  leaves.forEach(node=>node.classList.remove('underleaf','innerlid'))
+ }else{
+  leaves.forEach(node=>node.remove());cover.classList.remove('lid')
+ }
+ leftskin.hidden=single||!n;
+ scene.classList.toggle('open',!!n);
+ book.classList.remove('coverFlip','staging');
+}
+let effects=[];
+async function go(n){
+ if(pull||!Number.isInteger(n)||n<0||n>pageTotal||mode!=='idle'||dialog.open||drag||performance.now()<busyUntil)return;
+ if(group(current).includes(n)){current=n;syncUI();return}
+ const src=current,was=group(src),dest=group(n),front=n>src,changingCover=!n||!src;
+ if(movePref.matches||!book.animate){current=n;render();return}
+ let state=null;
+ lock(true);
+ try{
+  const d=dims(),duration=single?425:555;
+  if(changingCover){
+   state=turnCover(front,front?dest:was,d)
+  }else{
+   const turn=el('div','sheet');let face,back;
+   if(!single){
+    const left=front?was[0]:dest[0],right=front?dest[1]:was[1];
+    face=page(front?was.at(-1):dest.at(-1));
+    back=page(front?dest[0]:was[0],true);
+    turn.append(face,back);stack.replaceChildren(page(left,true),page(right),turn);
+   }else{
+    face=page(front?src:n);back=el('div','paper west');back.append(el('div','cotton'),el('div','fold'));
+    turn.append(face,back);stack.replaceChildren(page(front?n:src),turn);
+   }
+   fit();
+   const angle=single?122:180;
+   const rots=[{transform:'rotateY(0deg)'},{transform:'rotateY(-'+angle*.48+'deg)',offset:.48},{transform:'rotateY(-'+angle+'deg)'}];
+   if(!front){rots.reverse();rots[1].offset=.52}
+   motion(turn,rots,duration,0,'cubic-bezier(.33,.04,.32,1)');
+   if(single)motion(turn,front?[{opacity:1},{opacity:1,offset:.63},{opacity:0}]:[{opacity:0},{opacity:1,offset:.37},{opacity:1}],duration);
+   for(const side of [face,back])motion($('.fold',side),[{opacity:0},{opacity:.66,offset:.51},{opacity:0}],duration);
+  }
+  if(document.hidden)effects.forEach(a=>a.finish());
+  await Promise.all(effects.map(a=>a.finished.catch(()=>{})));
+ }catch(err){console.warn('翻页已直接切换',err)}
+ finally{
+  if(priming){cancelAnimationFrame(priming.frame);priming=null}
+  current=n;
+  if(state)settleCover(state,n);else book.classList.remove('coverFlip','staging');
+  effects.forEach(a=>a.cancel());effects=[];
+  lock(false);
+  render(!!state)
+ }
+}
+const next=()=>!current?keyboardOpen():go(group(current).at(-1)+1);
+const prev=()=>go(Math.max(0,group(current)[0]-1));
+window.addEventListener('resize',()=>{
+ cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{
+  if(dialog.open||!$('#help'))return;
+  if(mode==='slipping'){finishRelease?.();return}
+  if(mode==='motion'){finishTurns();return}
+  cancelGesture();render()
+ })
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();finishRelease?.();finishTurns()}});
+
+const itemsOf=n=>pages[n].items;
+const topZ=n=>Math.max(500,...itemsOf(n).map(i=>i.z))+1;
+const itemOf=(n,id)=>itemsOf(n).find(o=>o.id===id);
+const one=(n)=>$('.paper[data-page="'+n+'"]',stack);
+function bounds(obj,x,y){
+ const a=obj.r*Math.PI/180,wx=Math.abs(Math.cos(a))*obj.w+Math.abs(Math.sin(a))*obj.h,hy=Math.abs(Math.cos(a))*obj.h+Math.abs(Math.sin(a))*obj.w;
+ const bx=Math.min(52,wx*.48),by=Math.min(52,hy*.48);
+ return {x:clamp(x,bx-obj.w/2-(wx/2-bx)*.6,W-bx-obj.w/2+(wx/2-bx)*.6),y:clamp(y,by-obj.h/2-(hy/2-by)*.6,H-by-obj.h/2+(hy/2-by)*.6)}
+}
+// Read the book's real transform once per gesture, including cover rotation.
+function paperAxes(){
+ const Matrix=window.DOMMatrixReadOnly||window.DOMMatrix||window.WebKitCSSMatrix;
+ const m=new Matrix(getComputedStyle(book).transform).inverse();
+ return {a:m.a,b:m.b,c:m.c,d:m.d}
+}
+let gestureFrame=0,suppress=0;
+const landings=new WeakMap();
+function settle(node,i,dx,dy){
+ if(movePref.matches||!node.animate)return;
+ const frame=(d,k)=>({transform:'translate3d('+(dx*d)+'px,'+(dy*d)+'px,0) rotate('+i.r+'deg) scale('+k+')'});
+ const anim=node.animate([
+   {...frame(1,1.024),easing:'cubic-bezier(.24,.68,.28,1)'},
+   {...frame(-.045,.994),offset:.57,easing:'cubic-bezier(.25,.3,.3,1)'},
+   {...frame(.012,1.0015),offset:.83},
+   frame(0,1)
+ ],{duration:235});
+ landings.set(node,anim);
+ anim.onfinish=()=>{if(landings.get(node)===anim)landings.delete(node)}
+}
+// The drag plane spans the entire open spread. Clamp only its outside edges.
+// Reassign ownership at release, so passing the binding cannot cause a jump.
+function drawDrag(g){
+ const {i,m}=g;
+ const x=i.x+m.a*g.dx+m.c*g.dy,y=i.y+m.b*g.dx+m.d*g.dy;
+ const left=g.pair&&!g.left?-W:0;
+ const x0=left+g.limits.x,x1=left+(g.pair?W:0)+g.max.x;
+ const px=clamp(x,x0,x1),py=clamp(y,g.limits.y,g.max.y);
+ g.tx=px-i.x;g.ty=py-i.y;
+ g.node.style.transform='translate3d('+(g.tx+g.ax)+'px,'+(g.ty+g.ay)+'px,0) rotate('+i.r+'deg) scale('+g.lift+')'
+}
+function lift(g){
+ g.moved=true;
+ g.limits=bounds(g.i,-Infinity,-Infinity);g.max=bounds(g.i,Infinity,Infinity);
+ g.node.classList.add('dragging');
+ g.node.style.left=(g.i.x-(g.left?W:0))+'px';
+ book.append(g.node);
+ document.body.classList.add('moving-scrap')
+}
+function releaseCapture(g){
+ if(g?.paper.hasPointerCapture?.(g.pid))g.paper.releasePointerCapture(g.pid)
+}
+function finishGesture(commit){
+ const g=drag,s=swipe;
+ drag=null;swipe=null;
+ if(gestureFrame)cancelAnimationFrame(gestureFrame);
+ gestureFrame=0;
+ releaseCapture(s);releaseCapture(g);
+ if(!g)return;
+ const {i,node,n}=g;
+ if(g.moved){
+   document.body.classList.remove('moving-scrap');
+   let dest=n,ox=0,oy=0;
+   if(commit){
+     drawDrag(g);
+     const x=i.x+g.tx,y=i.y+g.ty;
+     if(g.pair){
+       const cx=x+i.w*.5;
+       if(g.left&&cx>W)dest++;
+       if(!g.left&&cx<0)dest--
+     }
+     const local=x-(dest-n)*W,pos=bounds(i,local,y);
+     ox=local-pos.x+g.ax;oy=y-pos.y+g.ay;
+     if(dest!==n){
+       const from=itemsOf(n);from.splice(from.indexOf(i),1);
+       itemsOf(dest).push(i)
+     }
+     Object.assign(i,pos,{z:topZ(dest)});
+   }
+   node.style.transform='';node.classList.remove('dragging');
+   box(node,i);node.style.zIndex=i.z;one(dest).append(node);
+   if(commit)settle(node,i,ox,oy);
+   suppress=performance.now()+400
+ }
+}
+function cancelGesture(){abortPull();finishGesture(false)}
+function handleDown(e){
+ if(pull)return;
+ if(!e.isPrimary){cancelGesture();return}
+ if(e.button!==0||drag||swipe||mode!=='idle'||dialog.open)return;
+ suppress=0;
+ if(e.target.closest('button,a'))return;
+ const paper=e.target.closest('.paper');
+ if(!paper)return;
+ const n=+paper.dataset.page;
+ const node=e.target.closest('.scrap');
+ const input={paper,n,pid:e.pointerId,x:e.clientX,y:e.clientY};
+ if(node&&n){
+   const i=itemOf(n,node.dataset.id);
+   if(!i)return;
+   e.preventDefault();
+   landings.get(node)?.cancel();landings.delete(node);
+   // Counteract the lift scale around the point actually held, even on a rotated sticker.
+   const m=paperAxes(),r=node.getBoundingClientRect(),lift=movePref.matches?1:1.024;
+   const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+   drag={...input,i,node,left:paper.classList.contains('west'),pair:!!n&&!single,
+         moved:false,m,lift,ax:(1-lift)*(m.a*dx+m.c*dy),ay:(1-lift)*(m.b*dx+m.d*dy),
+         dx:0,dy:0,threshold:e.pointerType==='touch'?6:3};
+   paper.setPointerCapture(e.pointerId);
+   return
+ }
+ if(current){
+   swipe={...input,start:performance.now(),wandered:false};
+   paper.setPointerCapture(e.pointerId)
+ }
+}
+function updateDrag(g,e){
+ g.dx=e.clientX-g.x;g.dy=e.clientY-g.y;
+ if(!g.moved&&g.dx*g.dx+g.dy*g.dy>=g.threshold*g.threshold)lift(g);
+}
+function handleMove(e){
+ const g=drag;
+ if(!g){
+   if(swipe&&swipe.pid===e.pointerId&&!swipe.wandered)
+     swipe.wandered=Math.hypot(e.clientX-swipe.x,e.clientY-swipe.y)>=8;
+   return
+ }
+ if(g.pid!==e.pointerId)return;
+ updateDrag(g,e);
+ // Coalesce pointer packets without cancelling a scheduled frame.
+ if(g.moved&&!gestureFrame)gestureFrame=requestAnimationFrame(()=>{
+   gestureFrame=0;
+   if(drag===g)drawDrag(g)
+ })
+}
+function handleUp(e){
+ if(drag&&e.pointerId===drag.pid){
+   updateDrag(drag,e);
+   finishGesture(true);return
+ }
+ if(!swipe||swipe.pid!==e.pointerId)return;
+ const {x,y,start,paper,wandered}=swipe;swipe=null;
+ const dx=e.clientX-x,dy=e.clientY-y,elapsed=performance.now()-start;
+ if(elapsed>900||mode!=='idle')return;
+ const r=paper.getBoundingClientRect();
+ if(Math.abs(dx)>Math.max(40,Math.min(78,r.width*.15))&&Math.abs(dx)>1.65*Math.abs(dy)){
+   suppress=performance.now()+380;dx<0?next():prev();
+ }else if(!wandered&&Math.hypot(dx,dy)<8&&elapsed<650){
+   if(e.clientY<r.top||e.clientY>r.bottom)return;
+   const edge=Math.max(26,r.width*.082);
+   if((single||paper.classList.contains('west'))&&x-r.left<edge){suppress=performance.now()+380;prev()}
+   else if(!paper.classList.contains('west')&&r.right-x<edge){suppress=performance.now()+380;next()}
+ }
+}
+document.addEventListener('pointerdown',handleDown,{passive:false});
+document.addEventListener('pointermove',handleMove,{passive:true});
+document.addEventListener('pointerup',handleUp);
+document.addEventListener('pointercancel',e=>{
+ if(drag?.pid===e.pointerId||swipe?.pid===e.pointerId)cancelGesture()
+});
+document.addEventListener('lostpointercapture',e=>{
+ const g=drag||swipe;
+ // Ignore transfer of implicit touch capture from a sticker to its sheet.
+ if(g&&g.pid===e.pointerId&&e.target===g.paper&&!g.paper.hasPointerCapture(g.pid))cancelGesture()
+});
+window.addEventListener('blur',cancelGesture);
+book.addEventListener('dragstart',e=>e.preventDefault());
+book.addEventListener('selectstart',e=>e.preventDefault());
+book.addEventListener('contextmenu',e=>{if(drag||e.target.closest('.scrap'))e.preventDefault()});
+function display(title,body){
+ dialog.innerHTML=btn('close','close','','关闭','x')+'<h2 id="dlgTitle">'+title+'</h2>'+body;
+ dialog.setAttribute('aria-labelledby','dlgTitle');
+ if(!dialog.open)dialog.showModal();
+}
+
+const typeFaces={"body": "var(--bodyface)", "brush": "Hand,Brush,\"Xingkai SC\",STXingkai,\"Kaiti SC\",Wen,cursive", "vintageScript": "Pinyon,\"Snell Roundhand\",Brush,Wen,Journal,cursive"};
+function paintType(t,typography){
+ const f=typography?.face,ink=typography?.ink;
+ t.style.fontFamily=Object.hasOwn(typeFaces,f)?typeFaces[f]:'';
+ t.style.color=/^#[a-f0-9]{6}$/i.test(ink)?ink:'';
+}
+const resume=[
+ ['tit2',['dates','school','major'],['courses'],['dates2','school2','major2','offer']],
+ ['tit3',['internDate','company','job','city'],['internH1','intern1'],['internH2','intern2'],['internH3','intern3']],
+ ['tit4',['proj1','proj2','type1'],['story1'],['story2'],['metric1','stat1','metric2','stat2']],
+ ['tit5',['comp1','award1'],['comp2','award2'],['comp3','award3'],['comp4','award4']],
+ ['heading4',['heading0','skills','tools'],['heading1','data','analytics'],['heading2','ai1','ai2'],['heading3','languages','ielts']]
+];
+const joinWords=(keys,delim='   ·   ')=>keys.map(k=>texts[k]).filter(Boolean).join(delim);
+function readPage(){
+ const c=[[['name','nameEn'],['info'],['bio']],
+ [['school'],['dates'],['major'],['courses'],['school2'],['dates2'],['major2','offer']],
+ [['company'],['job','city'],['internDate'],['internH1'],['intern1'],['internH2'],['intern2'],['internH3'],['intern3']],
+ [['proj1','proj2'],['type1'],['story1'],['story2'],['metric1','stat1'],['metric2','stat2']],
+ resume[3].slice(1),
+ [['name'],['role'],['links'],...resume[4].slice(1).flatMap(([k,...other])=>[[k],...other.map(z=>[z])])],
+ [['styleOne','styleTwo'].filter(k=>itemsOf(7).some(item=>item.captions?.some(c=>c.key===k))),['tit8']].filter(keys=>keys.length),
+ Array.from({length:7},(_,i)=>['event'+(i+1),'prize'+(i+1)])];
+ const content=c[current-1].map(keys=>{
+  if(keys[0]==='links')return '<div class="largeLinks"></div>';
+  if(/^(event|comp)/.test(keys[0]))return '<p class="debaterow"><span>'+attr(texts[keys[0]])+'</span><b>'+attr(texts[keys[1]])+'</b></p>';
+  const k=keys[0],tag=/^(name|info|proj1|school2?|company|internH.|heading.)$/.test(k)?'h3':'p';
+  const v=attr(joinWords(keys,'  ·  ')),link=contact(k);
+  return '<'+tag+(/^(type.|dates2?|internDate)$/.test(k)?' class="light"':'')+'>'+(link?'<a href="'+attr(link)+'">'+v+'</a>':v)+'</'+tag+'>'
+ }).join('');
+ const outfit=itemsOf(current).find(o=>o.slot==='outfit');
+ const pictures=current===7?'<div class="lifeAlbum">'+itemsOf(7).filter(o=>assets[o.src]&&(/keepsake/.test(o.style)||o===outfit)).map(o=>im(o.src)).join('')+'</div>':'';
+ display(attr(texts['tit'+current]),'<div id="readContent">'+pictures+content+'</div><footer>'+btn('close','ok','回到手账','回到手账','pill solid')+'</footer>');
+ if(current===6)attachResume($('.largeLinks',dialog));
+ dialog.scrollTop=0;
+}
+function contact(k){
+ if(k==='email')return 'mailto:'+encodeURIComponent(texts.email).replace('%40','@');
+ if(k==='phone')return 'tel:'+texts.phone.replace(/[^+\d]/g,'');
+ return ''
+}
+
+// Four contact slips. Only the chosen value is attached to the visible document.
+const contactTypes={
+ qq:['QQ', 'QQ 号', 'M5.5 13c.6-3 0-9.8 6.5-9.8s5.9 6.8 6.5 9.8c2.2 2.6 3.2 6.5.8 5.3l-1.4-1.1-1.1 1.4c4.6 2.6-1 3-4.8 2-3.8 1-9.4.6-4.8-2l-1.1-1.4-1.4 1.1c-2.4 1.2-1.4-2.7.8-5.3zM6 12q6 2.3 12 0M10 7v1m4-1v1M10 10q2-1 4 0'],
+ wechat:['微信','微信号','M8 16a9 9 0 0 1-1.5-.5L3 17l.9-3.2A6.1 6.1 0 0 1 2 9.5C2 6 5.4 3 10 3c4 0 7.3 2.5 7.8 5.3M7.2 8h.3M12 8h.3M9 14c0-3 2.8-5.3 6.5-5.3S22 11 22 14q0 2.4-2 4l.5 2.6-3-1.3c-5.6 1-8.5-2.1-8.5-5.3zM13.3 13h.2M17.6 13h.2'],
+ email:['邮箱','邮箱地址','M3 5.5h18v13H3zM3.4 6l8.6 7L20.6 6M3.5 18l5.5-6M20.5 18 15 12'],
+ phone:['电话','手机号','M4 4l3-1q1-.3 1.6 1L11 8q.4.8-.2 1.6L9 11.2q1.2 2.8 4.3 4.1l1.6-1.9q.7-.7 1.8-.2l3.9 2.2q1 .6.6 1.8l-.8 2.7q-.4 1.5-2.4 1.4C11 21 3 13.1 2.9 6q0-1.5 1.1-2z']
+};
+function badge(k){return vector('24 24',line(contactTypes[k][2],1.5))}
+function slips(){
+ const row=el('div','contacts');
+ row.setAttribute('role','group');row.setAttribute('aria-label','联系方式');
+ for(const [k,[name]] of Object.entries(contactTypes)){
+  const b=el('button','channel '+k);b.type='button';b.dataset.channel=k;
+  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',name);
+  b.innerHTML=badge(k)+'<span>'+name+'</span>';
+  row.append(b)
+ }
+ return row
+}
+function resumeLink(){
+ const a=el('a','pdfLink solid');
+ a.href=assets.resumePDF;a.target='_blank';a.rel='noopener noreferrer';
+ a.title='在新窗口查看完整简历';
+ a.innerHTML=vector('24 24',line('M14.5 3H4v17h15v-9M12 12 21 3M14.5 3H21v6.5',1.65))+'<span>查看 PDF 版本</span>';
+ return a
+}
+function attachResume(e){
+ e.append(slips(),resumeLink())
+}
+function showChannel(k,large=false){
+ if(!Object.hasOwn(contactTypes,k))return;
+ const [title,caption]=contactTypes[k],value=texts[k],qrKey=k+'Image',qr=texts[qrKey];
+ const href=contact(k),action=k==='phone'?'拨打电话':'发送邮件';
+ display(title,'<div class="contactSlip"></div>');
+ const panel=$('.contactSlip',dialog);
+ dialog.scrollTop=0;
+ const mark=el('div','slipMark');
+ mark.innerHTML=badge(k);panel.append(mark);
+ if(qr){
+  const photo=el('img','qr');photo.src=source(qr);photo.alt=title+'好友二维码';photo.draggable=false;
+  const tips=el('p','scanHint');tips.textContent='打开 '+title+' 扫一扫，添加好友';
+  panel.append(photo,tips)
+ }
+ const label=el('div','accountLabel');label.textContent=caption;
+ const code=el(href?'a':'div','account');
+ if(href)code.href=href;
+ code.textContent=value;panel.append(label,code);
+ const buttons=el('div','actions');
+ const copy=el('button','pill'+(!href?' solid':''));
+ const copyName=qr?'复制账号':k==='phone'?'复制号码':'复制邮箱';
+ copy.type='button';
+ copy.innerHTML=vector('24 24',line('M8 8h12v13H8zM4 16H3V3h12v1.5'))+'<span>'+copyName+'</span>';
+ copy.onclick=async()=>{
+  let done=false;
+  try{await navigator.clipboard.writeText(value);done=true}catch{}
+  if(!done&&panel.isConnected){
+   const input=el('textarea','clipSource');
+   panel.append(input);input.value=value;input.readOnly=true;input.focus();input.select();
+   input.setSelectionRange(0,value.length);
+   try{done=document.execCommand('copy')}catch{}
+   input.remove()
+  }
+  if(!panel.isConnected)return;
+  if(done){
+   copy.innerHTML=icon('ok')+'<span>已复制</span>';
+   setTimeout(()=>{if(panel.isConnected)copy.innerHTML='<span>'+copyName+'</span>'},1700)
+  }else{
+   const range=document.createRange(),sel=window.getSelection();
+   range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);
+   label.textContent='已选中，请长按或使用复制快捷键'
+  }
+ };
+ copy.setAttribute('aria-live','polite');
+ buttons.append(copy);
+ if(href){
+  const direct=el('a','pill solid');direct.href=href;direct.innerHTML=badge(k)+'<span>'+action+'</span>';buttons.append(direct)
+ }
+ panel.append(buttons);
+ if(large){
+  const back=el('button','backToReader');back.innerHTML=icon('left')+'返回大字阅读';back.onclick=readPage;panel.append(back)
+ }
+}
+dialog.addEventListener('click',e=>{
+ const b=e.target.closest('[data-channel]');
+ if(b&&dialog.open){e.stopPropagation();showChannel(b.dataset.channel,true)}
+});
+
+// The bow is only a decoration. The elastic uses its original 483 × 6
+// footprint and -2.4 degree tilt. All movement is in local strap coordinates.
+const bowPieces=['Long','Short','Left','Right','Knot'];
+const cordWidth=483,charmX=cordWidth-49.5,slant=2.4*Math.PI/180;
+const strapHint='上下拉动绑带，翻开手账';
+let pull=null,returning=null,releaseFrame=0,finishRelease=null;
+function makeBow(){
+ const bow=el('div','tie');bow.setAttribute('aria-hidden','true');
+ for(const part of bowPieces){
+  const layer=el('img','silk silk'+part);layer.src=source('bow'+part);
+  layer.alt='';layer.draggable=false;bow.append(layer)
+ }
+ return bow
+}
+function makeStrap(){
+ const band=el('div','elastic');
+ band.innerHTML='<span class="straight"></span><svg aria-hidden="true" viewBox="0 0 483 6" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+ '<path stroke="#140a06" stroke-opacity=".24" stroke-width="10" transform="translate(2 5)"/><path stroke="#190b08" stroke-opacity=".47" stroke-width="6" transform="translate(1 2.3)"/>'+
+ '<path stroke="#190e0e" stroke-width="6"/><path stroke="#39201a" stroke-width="3.7" transform="translate(0 -.4)"/><path stroke="#795344" stroke-width="1.2" stroke-opacity=".8" transform="translate(0 -1.2)"/></svg>'+
+ '<span class="locket">'+im('art32')+'</span>';
+ const handle=el('button','strapHandle');
+ handle.type='button';handle.setAttribute('aria-label','上下拉动棕色绑带或吊坠，翻开手账');
+ handle.setAttribute('aria-describedby','start');
+ handle.innerHTML='<span class="charmHit"></span>';
+ handle.addEventListener('pointerdown',e=>grabStrap(e,band));
+ handle.addEventListener('pointermove',moveStrap);
+ handle.addEventListener('pointerup',e=>releaseStrap(e,true));
+ handle.addEventListener('pointercancel',e=>releaseStrap(e,false));
+ handle.addEventListener('lostpointercapture',e=>releaseStrap(e,false));
+ handle.addEventListener('contextmenu',e=>e.preventDefault());
+ handle.onclick=e=>{e.stopPropagation();if(!e.detail&&!e.pointerType&&!pull)keyboardOpen()};
+ band.append(handle);return band
+}
+function hint(t=strapHint){
+ const label=$('#start span');if(label&&t!==label.textContent)label.textContent=t
+}
+function strapState(band,grip){
+ if(returning){cancelAnimationFrame(returning.frame);returning=null}
+ band.classList.add('stretch');
+ return {band,grip,strokes:$$('path',band),locket:$('.locket',band),
+  x:0,y:0,dx:0,dy:0,vy:0,vx:0,lean:0,w:0,frame:0,time:performance.now(),armed:false}
+}
+function grabStrap(e,band){
+ if(e.button!==0||!e.isPrimary||pull||mode!=='idle'||dialog.open||current||performance.now()<busyUntil)return;
+ e.preventDefault();e.stopPropagation();
+ const handle=e.currentTarget,rect=handle.getBoundingClientRect(),m=paperAxes();
+ // Read geometry once, then use the inverse rotation and scale for all samples.
+ const c=Math.cos(slant),s=Math.sin(slant);
+ const a=m.a*c-m.b*s,b=m.a*s+m.b*c,u=m.c*c-m.d*s,v=m.c*s+m.d*c;
+ const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+ const hitCharm=e.target.closest('.charmHit');
+ const grip=hitCharm?charmX:clamp(cordWidth/2+a*x+u*y,10,cordWidth-10);
+ const g=pull=strapState(band,grip);
+ Object.assign(g,{handle,pid:e.pointerId,x0:e.clientX,y0:e.clientY,a,b,u,v,threshold:clamp(94,42*Math.hypot(a,b),86*Math.hypot(a,b))});
+ handle.setPointerCapture(e.pointerId);
+ document.body.classList.add('pulling');
+ hint('向上或向下拉动绑带');
+ paintStrap(g)
+}
+function moveStrap(e){
+ const g=pull;if(!g||e.pointerId!==g.pid)return;
+ const x=e.clientX-g.x0,y=e.clientY-g.y0;
+ const vertical=g.b*x+g.v*y,horizontal=g.a*x+g.u*y;
+ const reach=Math.abs(vertical),ratio=reach/g.threshold;
+ g.armed=ratio>=(g.armed ? .81 : 1)&&reach>Math.abs(horizontal)*.72;
+ const sign=vertical<0?-1:1,edge=sign<0?393:348;
+ // A gentle initial pull follows the hand. Resistance rises with elongation.
+ g.dy=sign*Math.min(edge+22,reach*.99/(1+reach*.00036));
+ g.dx=clamp(horizontal*.35,-Math.min(g.grip*.62,45),Math.min((cordWidth-g.grip)*.62,45));
+ hint(g.armed?'松手，翻开手账':'向上或向下拉动绑带');
+ if(e.type==='pointermove'&&g.armed&&reach>=edge+20)return releaseStrap(e,true,true);
+ if(!g.frame)followStrap(g)
+}
+const smoothStep=p=>(p=clamp(p,0,1),p*p*(3-2*p));
+const mix=(a,b,p)=>a+(b-a)*p;
+// Fixed corners slip progressively toward the selected edge. The pendant
+// stays on the same material point, including when it is the grip itself.
+function paintStrap(g,slip=0){
+ const {x,y,grip,lean}=g;
+ const sign=y<0?-1:1,edge=sign<0?-390:347;
+ const tension=Math.min(1,Math.abs(y/edge)),shift=.095+.52*tension;
+ const left=y*shift*(1.18-.49*grip/cordWidth),right=y*shift*(.69+.49*grip/cordWidth);
+ const curve=smoothStep(slip/.82),follow=smoothStep((slip-.13)/.76),fold=smoothStep((slip-.78)/.22);
+ const tip=mix(y,edge+sign*54,curve)-sign*fold*52;
+ const spread=Math.sin(Math.PI*follow)*17;
+ const start=mix(left,edge+sign*15,follow)-sign*fold*14;
+ const end=mix(right,edge+sign*15,smoothStep((slip-.075)/.80))-sign*fold*14;
+ function point(t){
+  const leading=t<grip,p=leading?t/grip:(cordWidth-t)/(cordWidth-grip);
+  const f=p+.09*p*(1-p)+.09*p**8*(1-p);
+  const offset=x*(1-curve)*f+(2*t/cordWidth-1)*spread;
+  const xx=t+offset+(cordWidth/2-t)*fold*.21;
+  const yy=mix(leading?start:end,tip,f)+3+(xx-cordWidth/2)*Math.tan(slant)*curve;
+  return [xx,yy]
+ }
+ const A=point(0),B=point(grip),C=point(cordWidth);
+ // Use an exact quadratic on each taut span, with a small rounded contact.
+ const arc=Math.min(.038,5/Math.max(1,Math.abs(tip-start),Math.abs(tip-end)));
+ const L=point(grip*(1-arc)),R=point(grip+(cordWidth-grip)*arc);
+ const via=(a,b)=>{const m=point((a+b)/2);return m.map((v,i)=>2*v-(point(a)[i]+point(b)[i])*.5)};
+ const fmt=pair=>pair.map(n=>n.toFixed(2)).join(' ');
+ const path='M'+fmt(A)+' Q'+fmt(via(0,grip*(1-arc)))+' '+fmt(L)+' Q'+fmt(B)+' '+fmt(R)+' Q'+fmt(via(grip+(cordWidth-grip)*arc,cordWidth))+' '+fmt(C);
+ for(const node of g.strokes)node.setAttribute('d',path);
+ const [cx,cy]=point(charmX);
+ const swing=7+clamp(lean,-32,32)+sign*24*Math.sin(slip*Math.PI);
+ g.locket.style.transform='translate3d('+(cx-charmX).toFixed(2)+'px,'+(cy-3).toFixed(2)+'px,0) rotate('+swing.toFixed(2)+'deg) scaleY('+(1-fold*.86).toFixed(3)+')';
+ if(slip)g.band.style.opacity=String(1-smoothStep((slip-.85)/.15))
+}
+function followStrap(g){
+ function frame(now){
+  g.frame=0;
+  if(!g.band.isConnected||g!==pull&&g!==returning)return;
+  const held=g===pull;
+  let dt=clamp((now-g.time)/1000,.001,.045);g.time=now;
+  if(movePref.matches){g.x=g.dx;g.y=g.dy;g.lean=0}
+  else while(dt>0){
+   const h=Math.min(1/160,dt);dt-=h;
+   const k=held?3100:390,loss=held?90:25;
+   g.vy+=((g.dy-g.y)*k-g.vy*loss)*h;
+   g.vx+=((g.dx-g.x)*k-g.vx*loss)*h;
+   g.y+=g.vy*h;g.x+=g.vx*h;
+   g.w+=((g.vx*.022+g.vy*.005-g.lean)*220-g.w*14)*h;
+   g.lean+=g.w*h
+  }
+  paintStrap(g);
+  if(!movePref.matches&&Math.hypot(g.y-g.dy,g.x-g.dx,g.vy*.025,g.vx*.025,g.w*.035,g.lean)>.08){
+   g.frame=requestAnimationFrame(frame)
+  }else if(!held){
+   g.band.classList.remove('stretch');g.locket.style.transform='';returning=null
+  }
+ }
+ g.frame=requestAnimationFrame(frame)
+}
+function releaseStrap(e,commit,edge=false){
+ const g=pull;if(!g||e.pointerId!==g.pid)return;
+ if(commit&&!edge)moveStrap(e);
+ pull=null;cancelAnimationFrame(g.frame);g.frame=0;
+ if(g.handle.hasPointerCapture(g.pid))g.handle.releasePointerCapture(g.pid);
+ document.body.classList.remove('pulling');suppress=performance.now()+290;hint();
+ if(commit&&g.armed&&g.band.isConnected){
+  g.y=mix(g.y,g.dy,.76);g.x=mix(g.x,g.dx,.76);
+  if(g.y*g.dy<=0)g.y=g.dy;
+  slipOff(g)
+ }else{
+  g.time=performance.now();g.dx=g.dy=0;returning=g;followStrap(g)
+ }
+}
+function abortPull(){if(pull)releaseStrap({pointerId:pull.pid},false)}
+function keyboardOpen(){
+ if(current||dialog.open||pull||mode!=='idle'||performance.now()<busyUntil)return;
+ const band=$('.elastic',stack);if(!band)return;
+ slipOff(strapState(band,charmX))
+}
+async function slipOff(g){
+ if(mode!=='idle'||current)return;
+ mode='slipping';ui.classList.add('frozen');
+ if(!movePref.matches&&book.animate){
+  const duration=clamp(495-Math.abs(g.y)*.55,280,495);
+  await new Promise(resolve=>{
+   const start=performance.now();
+   finishRelease=()=>{cancelAnimationFrame(releaseFrame);finishRelease=null;resolve()};
+   const frame=t=>{
+    const p=clamp((t-start)/duration,0,1);
+    paintStrap(g,p);
+    if(p<1&&g.band.isConnected)releaseFrame=requestAnimationFrame(frame);
+    else finishRelease()
+   };
+   releaseFrame=requestAnimationFrame(frame)
+  })
+ }
+ g.band.hidden=true;
+ mode='idle';ui.classList.remove('frozen');busyUntil=0;
+ await go(1)
+}
+window.addEventListener('blur',abortPull);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abortPull()});
+document.addEventListener('pointerdown',e=>{if(pull&&e.pointerId!==pull.pid)abortPull()},true);
+
+function help(){
+ display('手账使用说明','<div id="tips"><p><b>翻阅</b>按住封面中间的棕色绑带或小吊坠，向上或向下拉动，看到松手提示后放开。轻拉会回弹。也可按右方向键翻开。进入内页后点右侧页签跳转。也可用底部箭头、键盘左右键，或在内页空白和正文处横向滑动。点页边可以翻页。按 Esc 可跳过开场显影。</p><p><b>移动贴纸</b>拖动照片和贴纸会自动置顶。桌面展开后，可把贴纸拖至对页。刷新后贴纸回到原位。手机点底部页码可大字阅读，也可在正文区域双指放大。</p><p><b>简历与联系</b>在简历页点图标查看联系方式，点「查看 PDF 版本」打开完整简历。</p></div><details><summary>图片来源与授权</summary><div style="white-space:pre-line">'+attr(model.credits)+'</div></details><footer>'+btn('close','ok','知道了','关闭说明','pill solid')+'</footer>')
+}
+scene.addEventListener('scroll',()=>{if(scene.scrollTop||scene.scrollLeft){scene.scrollLeft=0;scene.scrollTop=0}},{passive:true});
+document.addEventListener('click',e=>{
+ const target=e.target;
+ const control=target.closest('[data-do]');
+ if(dialog.open){
+   if(control?.dataset.do==='close')dialog.close();
+   return
+ }
+ if(pull||drag||mode!=='idle'||e.detail&&performance.now()<suppress)return;
+ const channel=target.closest('[data-channel]');
+ if(channel)return showChannel(channel.dataset.channel);
+ if(control){
+   const a=control.dataset.do;
+   if(a.startsWith('to'))return go(Number(a.slice(2)));
+   switch(a){
+   case 'prev':return prev();
+   case 'next':return next();
+   case 'home':return go(0);
+   case 'help':return help();
+   case 'read':return readPage();
+   }
+ }
+});
+dialog.addEventListener('close',()=>{if(mode==='idle')render()});
+document.addEventListener('keydown',e=>{
+ if(pull){if(e.key==='Escape')abortPull();return}
+ if(e.defaultPrevented||e.isComposing||dialog.open||mode!=='idle')return;
+ if(e.key==='Escape'){
+  if(drag||swipe)cancelGesture();else go(0);return;
+ }
+ if(drag||swipe||e.repeat)return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(['Enter',' '].includes(e.key)&&!e.target.closest('button,a,summary')){
+  e.preventDefault();next();return
+ }
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+ if(e.key==='Home')go(0);
+ if(e.key==='End')go(pageTotal)
+});
+startPrint();
+})();
+
+
+
+</script>
+</body></html>
